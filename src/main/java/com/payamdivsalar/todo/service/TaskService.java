@@ -2,9 +2,6 @@ package com.payamdivsalar.todo.service;
 
 import com.payamdivsalar.todo.model.DueDate;
 import com.payamdivsalar.todo.model.ListId;
-import com.payamdivsalar.todo.model.ListName;
-import com.payamdivsalar.todo.model.ListSummary;
-import com.payamdivsalar.todo.model.OverdueTask;
 import com.payamdivsalar.todo.model.Priority;
 import com.payamdivsalar.todo.model.Task;
 import com.payamdivsalar.todo.model.TaskId;
@@ -12,88 +9,40 @@ import com.payamdivsalar.todo.model.TaskStatus;
 import com.payamdivsalar.todo.model.TaskTitle;
 import com.payamdivsalar.todo.model.TodoList;
 import com.payamdivsalar.todo.model.UserId;
+import com.payamdivsalar.todo.service.repository.DataAccessException;
+import com.payamdivsalar.todo.service.repository.TodoListRepository;
 import java.time.Clock;
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 
-public final class TodoService {
+public final class TaskService {
     private static final String REMOVE_DUE_DATE = "-";
 
+    private final TodoListRepository repository;
     private final Session session;
     private final Clock clock;
-    private final Map<ListId, TodoList> lists = new LinkedHashMap<>();
-    private long nextListId = 1;
     private long nextTaskId = 1;
 
-    public TodoService(Session session, Clock clock) {
-        if (session == null || clock == null) {
-            throw new IllegalArgumentException("Session and clock are required");
+    public TaskService(TodoListRepository repository, Session session, Clock clock) {
+        if (repository == null || session == null || clock == null) {
+            throw new IllegalArgumentException("Todo list repository, session and clock are required");
         }
+        this.repository = repository;
         this.session = session;
         this.clock = clock;
-    }
-
-    public Result<TodoList> createList(String rawName) {
-        if (!session.isLoggedIn()) {
-            return Result.failure(ErrorCode.NOT_LOGGED_IN);
-        }
-        UserId ownerId = session.requireUserId();
-        ListName name;
-        try {
-            name = ListName.of(rawName);
-        } catch (IllegalArgumentException ex) {
-            return Result.failure(ErrorCode.INVALID_LIST_NAME);
-        }
-        for (TodoList list : lists.values()) {
-            if (list.isOwnedBy(ownerId) && list.getName().equals(name)) {
-                return Result.failure(ErrorCode.LIST_NAME_TAKEN);
-            }
-        }
-        TodoList list = new TodoList(ListId.of(nextListId++), ownerId, name);
-        lists.put(list.getId(), list);
-        return Result.success(list);
-    }
-
-    public Result<List<ListSummary>> getLists() {
-        if (!session.isLoggedIn()) {
-            return Result.failure(ErrorCode.NOT_LOGGED_IN);
-        }
-        UserId ownerId = session.requireUserId();
-        List<ListSummary> summaries = new ArrayList<>();
-        for (TodoList list : lists.values()) {
-            if (list.isOwnedBy(ownerId)) {
-                summaries.add(new ListSummary(list.getId(), list.getName(), list.countPendingTasks()));
-            }
-        }
-        return Result.success(summaries);
-    }
-
-    public Result<Void> deleteList(long listId) {
-        if (!session.isLoggedIn()) {
-            return Result.failure(ErrorCode.NOT_LOGGED_IN);
-        }
-        Optional<TodoList> found = findOwnedList(session.requireUserId(), ListId.of(listId));
-        if (found.isEmpty()) {
-            return Result.failure(ErrorCode.NOT_FOUND);
-        }
-        TodoList list = found.get();
-        if (!list.isEmpty()) {
-            return Result.failure(ErrorCode.LIST_NOT_EMPTY);
-        }
-        lists.remove(list.getId());
-        return Result.success(null);
     }
 
     public Result<Task> addTask(long listId, String rawTitle, String rawPriority, String rawDueDate) {
         if (!session.isLoggedIn()) {
             return Result.failure(ErrorCode.NOT_LOGGED_IN);
         }
-        Optional<TodoList> found = findOwnedList(session.requireUserId(), ListId.of(listId));
+        Optional<TodoList> found;
+        try {
+            found = findOwnedList(session.requireUserId(), ListId.of(listId));
+        } catch (DataAccessException ex) {
+            return Result.failure(ErrorCode.DATA_ACCESS_ERROR);
+        }
         if (found.isEmpty()) {
             return Result.failure(ErrorCode.NOT_FOUND);
         }
@@ -119,7 +68,14 @@ public final class TodoService {
                 return Result.failure(ErrorCode.INVALID_DUE_DATE);
             }
         }
-        Task task = found.get().addTask(TaskId.of(nextTaskId++), title, priority, dueDate);
+        TodoList list = found.get();
+        Task task = list.addTask(TaskId.of(nextTaskId), title, priority, dueDate);
+        try {
+            repository.save(list);
+        } catch (DataAccessException ex) {
+            return Result.failure(ErrorCode.DATA_ACCESS_ERROR);
+        }
+        nextTaskId++;
         return Result.success(task);
     }
 
@@ -127,7 +83,12 @@ public final class TodoService {
         if (!session.isLoggedIn()) {
             return Result.failure(ErrorCode.NOT_LOGGED_IN);
         }
-        Optional<TodoList> found = findOwnedList(session.requireUserId(), ListId.of(listId));
+        Optional<TodoList> found;
+        try {
+            found = findOwnedList(session.requireUserId(), ListId.of(listId));
+        } catch (DataAccessException ex) {
+            return Result.failure(ErrorCode.DATA_ACCESS_ERROR);
+        }
         if (found.isEmpty()) {
             return Result.failure(ErrorCode.NOT_FOUND);
         }
@@ -138,7 +99,13 @@ public final class TodoService {
         if (!session.isLoggedIn()) {
             return Result.failure(ErrorCode.NOT_LOGGED_IN);
         }
-        Optional<ListedTask> found = findOwnedTask(session.requireUserId(), TaskId.of(taskId));
+        List<TodoList> owned;
+        try {
+            owned = repository.findAllByOwner(session.requireUserId());
+        } catch (DataAccessException ex) {
+            return Result.failure(ErrorCode.DATA_ACCESS_ERROR);
+        }
+        Optional<LocatedTask> found = locateTask(owned, TaskId.of(taskId));
         if (found.isEmpty()) {
             return Result.failure(ErrorCode.NOT_FOUND);
         }
@@ -180,6 +147,11 @@ public final class TodoService {
         }
 
         task.edit(newTitle, newPriority, newDueDate);
+        try {
+            repository.save(found.get().list());
+        } catch (DataAccessException ex) {
+            return Result.failure(ErrorCode.DATA_ACCESS_ERROR);
+        }
         return Result.success(task);
     }
 
@@ -187,7 +159,13 @@ public final class TodoService {
         if (!session.isLoggedIn()) {
             return Result.failure(ErrorCode.NOT_LOGGED_IN);
         }
-        Optional<ListedTask> found = findOwnedTask(session.requireUserId(), TaskId.of(taskId));
+        List<TodoList> owned;
+        try {
+            owned = repository.findAllByOwner(session.requireUserId());
+        } catch (DataAccessException ex) {
+            return Result.failure(ErrorCode.DATA_ACCESS_ERROR);
+        }
+        Optional<LocatedTask> found = locateTask(owned, TaskId.of(taskId));
         if (found.isEmpty()) {
             return Result.failure(ErrorCode.NOT_FOUND);
         }
@@ -199,6 +177,11 @@ public final class TodoService {
             return Result.failure(ErrorCode.SAME_STATUS);
         }
         task.changeStatus(target);
+        try {
+            repository.save(found.get().list());
+        } catch (DataAccessException ex) {
+            return Result.failure(ErrorCode.DATA_ACCESS_ERROR);
+        }
         return Result.success(task);
     }
 
@@ -206,7 +189,13 @@ public final class TodoService {
         if (!session.isLoggedIn()) {
             return Result.failure(ErrorCode.NOT_LOGGED_IN);
         }
-        Optional<ListedTask> found = findOwnedTask(session.requireUserId(), TaskId.of(taskId));
+        List<TodoList> owned;
+        try {
+            owned = repository.findAllByOwner(session.requireUserId());
+        } catch (DataAccessException ex) {
+            return Result.failure(ErrorCode.DATA_ACCESS_ERROR);
+        }
+        Optional<LocatedTask> found = locateTask(owned, TaskId.of(taskId));
         if (found.isEmpty()) {
             return Result.failure(ErrorCode.NOT_FOUND);
         }
@@ -214,55 +203,32 @@ public final class TodoService {
             return Result.success(false);
         }
         found.get().list().removeTask(TaskId.of(taskId));
+        try {
+            repository.save(found.get().list());
+        } catch (DataAccessException ex) {
+            return Result.failure(ErrorCode.DATA_ACCESS_ERROR);
+        }
         return Result.success(true);
     }
 
-    public Result<List<OverdueTask>> getOverdueTasks() {
-        if (!session.isLoggedIn()) {
-            return Result.failure(ErrorCode.NOT_LOGGED_IN);
-        }
-        UserId ownerId = session.requireUserId();
-        LocalDate today = LocalDate.now(clock);
-        List<OverdueTask> overdue = new ArrayList<>();
-        for (TodoList list : lists.values()) {
-            if (!list.isOwnedBy(ownerId)) {
-                continue;
-            }
-            for (Task task : list.findOverdueTasks(today)) {
-                overdue.add(new OverdueTask(
-                        task.getId(),
-                        task.getTitle(),
-                        task.getPriority(),
-                        task.getDueDate().orElseThrow(),
-                        task.getStatus(),
-                        list.getName()));
-            }
-        }
-        overdue.sort(Comparator.comparing(OverdueTask::dueDate).thenComparing(OverdueTask::taskId));
-        return Result.success(overdue);
-    }
-
     private Optional<TodoList> findOwnedList(UserId ownerId, ListId listId) {
-        TodoList list = lists.get(listId);
-        if (list == null || !list.isOwnedBy(ownerId)) {
+        Optional<TodoList> found = repository.findById(listId);
+        if (found.isEmpty() || !found.get().isOwnedBy(ownerId)) {
             return Optional.empty();
         }
-        return Optional.of(list);
+        return found;
     }
 
-    private Optional<ListedTask> findOwnedTask(UserId ownerId, TaskId taskId) {
-        for (TodoList list : lists.values()) {
-            if (!list.isOwnedBy(ownerId)) {
-                continue;
-            }
+    private Optional<LocatedTask> locateTask(List<TodoList> ownedLists, TaskId taskId) {
+        for (TodoList list : ownedLists) {
             Optional<Task> task = list.findTask(taskId);
             if (task.isPresent()) {
-                return Optional.of(new ListedTask(list, task.get()));
+                return Optional.of(new LocatedTask(list, task.get()));
             }
         }
         return Optional.empty();
     }
 
-    private record ListedTask(TodoList list, Task task) {
+    private record LocatedTask(TodoList list, Task task) {
     }
 }

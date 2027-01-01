@@ -1,9 +1,10 @@
 # To-Do List
 
 Command-line To-Do List application for the Software Design Principles individual
-midterm (Phase 2, initial implementation). It implements user stories US1–US12 from
-the official requirements in Persian, uses in-memory storage only, and follows the
-Phase 1 domain model in `docs/design/Domain_Design_ToDoList.pdf`.
+midterm (Phase 3, layered architecture and SOLID refactoring). It implements user
+stories US1–US12 from the official requirements in Persian, uses in-memory storage
+through repository abstractions, and follows the Phase 1 domain model in
+`docs/design/Domain_Design_ToDoList.pdf` without changing user-visible behavior.
 
 ## Requirements
 
@@ -38,20 +39,43 @@ java -jar target/todo.jar
 ├── pom.xml
 ├── README.md
 ├── docs/
-│   ├── behavior-checklist.md
+│   ├── architecture.md          layers, SOLID before/after, repository contracts
+│   ├── behavior-checklist.md    numbered scenarios with exact expected output
+│   ├── behavior-comparison.md   characterization and before/after jar comparison
 │   └── design/
 │       └── Domain_Design_ToDoList.pdf
 └── src/
     ├── main/java/com/payamdivsalar/todo/
-    │   ├── app/Main.java
-    │   ├── model/          entities, value objects, enums, PBKDF2 hasher
-    │   ├── service/        authentication, session, list/task use cases
-    │   └── ui/             console menus, UTF-8 input/output, Persian messages
-    └── test/java/com/payamdivsalar/todo/
-        ├── model/          value objects, entities and password hasher tests
-        ├── service/        US1–US12 service tests with fixed/movable Clock
-        └── ui/             scripted console tests (menus, invalid input, EOF)
+    │   ├── app/Main.java            composition root (only place creating infrastructure)
+    │   ├── model/                   domain entities, value objects, enums, PasswordHasher
+    │   ├── service/                 use-case services, Session, Result, ErrorCode
+    │   │   └── repository/          UserRepository, TodoListRepository, DataAccessException
+    │   ├── ui/                      menus, handlers, ConsoleIO, messages, UTF-8 input
+    │   └── infrastructure/          in-memory repositories and PBKDF2 hasher
+    └── test/
+        ├── java/com/payamdivsalar/todo/
+        │   ├── characterization/    full CLI transcript tests with golden files
+        │   ├── infrastructure/      shared repository contract test adapter
+        │   ├── model/               value objects, entities, password hasher tests
+        │   ├── service/             US1–US12 service and data-access failure tests
+        │   │   └── repository/      RepositoryContract shared suite
+        │   ├── testsupport/         failing repository test doubles
+        │   └── ui/                  scripted console and data-access error tests
+        └── resources/characterization/
+            └── *.txt                golden CLI outputs for US1–US12
 ```
+
+### Layered architecture
+
+Dependencies point inward: `ui` → `service` → `service.repository`/`model`;
+`infrastructure` implements the repository and hasher interfaces; `app.Main` wires
+everything. Services receive repository interfaces, `PasswordHasher`, `Session` and
+`Clock` through constructors and never create infrastructure objects. CLI handlers
+call only application services and never access repositories. Repositories return
+defensive copies, persist changes only through `save`, return
+`Optional.empty()`/empty lists when nothing is found, and throw `DataAccessException`
+on storage failure (reported as a separate Persian error without crashing). See
+`docs/architecture.md` for the complete design, SOLID mapping and contracts.
 
 ## Using the menus
 
@@ -121,11 +145,18 @@ are handled without crashing. End of input closes the application cleanly.
   then by task ID ascending.
 - Missing or foreign IDs produce `مورد یافت نشد`, and rejected operations change
   nothing.
+- Repository storage failures are distinct from missing data: the console prints
+  `خطا در دسترسی به داده‌ها. لطفاً دوباره تلاش کنید.` and returns to the menu
+  without crashing.
 - User-facing text is Persian; code, comments and documentation are English. Console
   input and output use UTF-8.
 
 ## Documentation
 
+- `docs/architecture.md` — Phase 3 layered architecture, SOLID principles before/after,
+  user-story responsibility table, repository contracts and design decisions.
+- `docs/behavior-comparison.md` — characterization coverage and before/after jar
+  comparison proving behavior preservation.
 - `docs/behavior-checklist.md` — numbered scenarios with exact expected output for
-  every user story; use it to verify behavior is unchanged after Phase 3.
+  every user story.
 - `docs/design/Domain_Design_ToDoList.pdf` — Phase 1 domain design.

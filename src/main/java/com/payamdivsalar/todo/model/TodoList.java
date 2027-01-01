@@ -87,4 +87,21 @@ public final class TodoList {
     public boolean isEmpty() {
         return tasks.isEmpty();
     }
+
+    /**
+     * Returns an isolated deep copy of this aggregate and all of its tasks.
+     *
+     * @return a new {@link TodoList} with the same id, owner, name and task
+     *         contents in the same order
+     */
+    public TodoList copy() {
+        TodoList copy = new TodoList(id, ownerId, name);
+        for (Task task : tasks.values()) {
+            Task copiedTask = copy.addTask(task.getId(), task.getTitle(), task.getPriority(), task.getDueDate());
+            if (task.getStatus() == TaskStatus.DONE) {
+                copiedTask.changeStatus(TaskStatus.DONE);
+            }
+        }
+        return copy;
+    }
 }

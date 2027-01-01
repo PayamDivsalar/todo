@@ -5,7 +5,9 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.payamdivsalar.todo.model.ListSummary;
-import com.payamdivsalar.todo.model.Pbkdf2PasswordHasher;
+import com.payamdivsalar.todo.infrastructure.InMemoryUserRepository;
+import com.payamdivsalar.todo.infrastructure.InMemoryTodoListRepository;
+import com.payamdivsalar.todo.infrastructure.Pbkdf2PasswordHasher;
 import com.payamdivsalar.todo.model.Task;
 import com.payamdivsalar.todo.model.TaskStatus;
 import com.payamdivsalar.todo.model.TodoList;
@@ -24,25 +26,32 @@ class TodoListServiceTest {
 
     private Session session;
     private AuthService auth;
-    private TodoService todo;
+    private MutableClock clock;
+    private ListService listService;
+    private TaskService taskService;
+    private OverdueService overdueService;
 
     @BeforeEach
     void setUp() {
         session = new Session();
-        auth = new AuthService(new Pbkdf2PasswordHasher(1_000), session);
-        todo = new TodoService(session, new MutableClock(TODAY));
+        auth = new AuthService(new InMemoryUserRepository(), new Pbkdf2PasswordHasher(1_000), session);
+        clock = new MutableClock(TODAY);
+        InMemoryTodoListRepository repository = new InMemoryTodoListRepository();
+        listService = new ListService(repository, session);
+        taskService = new TaskService(repository, session, clock);
+        overdueService = new OverdueService(repository, session, clock);
         registerAndLogin("alice");
     }
 
     @Test
     void createListTrimsNameAndStartsEmpty() {
-        Result<TodoList> result = todo.createList("  Work  ");
+        Result<TodoList> result = listService.createList("  Work  ");
 
         assertTrue(result.isSuccess());
         assertEquals("Work", result.value().getName().value());
         assertEquals(1, result.value().getId().value());
 
-        List<ListSummary> summaries = todo.getLists().value();
+        List<ListSummary> summaries = listService.getLists().value();
         assertEquals(1, summaries.size());
         assertEquals("Work", summaries.get(0).name().value());
         assertEquals(0, summaries.get(0).pendingCount());
@@ -50,41 +59,41 @@ class TodoListServiceTest {
 
     @Test
     void createListRejectsInvalidNamesWithoutChangingData() {
-        assertEquals(ErrorCode.INVALID_LIST_NAME, todo.createList(null).error());
-        assertEquals(ErrorCode.INVALID_LIST_NAME, todo.createList("").error());
-        assertEquals(ErrorCode.INVALID_LIST_NAME, todo.createList("   ").error());
-        assertEquals(ErrorCode.INVALID_LIST_NAME, todo.createList("x".repeat(41)).error());
-        assertTrue(todo.getLists().value().isEmpty());
+        assertEquals(ErrorCode.INVALID_LIST_NAME, listService.createList(null).error());
+        assertEquals(ErrorCode.INVALID_LIST_NAME, listService.createList("").error());
+        assertEquals(ErrorCode.INVALID_LIST_NAME, listService.createList("   ").error());
+        assertEquals(ErrorCode.INVALID_LIST_NAME, listService.createList("x".repeat(41)).error());
+        assertTrue(listService.getLists().value().isEmpty());
 
-        Result<TodoList> valid = todo.createList("x".repeat(40));
+        Result<TodoList> valid = listService.createList("x".repeat(40));
         assertTrue(valid.isSuccess());
         assertEquals(1, valid.value().getId().value());
     }
 
     @Test
     void createListRejectsDuplicateNamePerUserButAllowsItForAnotherUser() {
-        assertTrue(todo.createList("Work").isSuccess());
+        assertTrue(listService.createList("Work").isSuccess());
 
-        assertEquals(ErrorCode.LIST_NAME_TAKEN, todo.createList("  Work  ").error());
-        assertEquals(1, todo.getLists().value().size());
+        assertEquals(ErrorCode.LIST_NAME_TAKEN, listService.createList("  Work  ").error());
+        assertEquals(1, listService.getLists().value().size());
 
-        assertTrue(todo.createList("work").isSuccess());
+        assertTrue(listService.createList("work").isSuccess());
 
         auth.logout();
         registerAndLogin("bob");
-        assertTrue(todo.createList("Work").isSuccess());
+        assertTrue(listService.createList("Work").isSuccess());
     }
 
     @Test
     void viewListsShowsPendingCountsIncludingZeroForEmptyLists() {
-        Result<TodoList> first = todo.createList("First");
-        Result<TodoList> second = todo.createList("Second");
-        Result<Task> task1 = todo.addTask(first.value().getId().value(), "t1", "کم", "");
-        todo.addTask(first.value().getId().value(), "t2", "متوسط", "");
-        todo.addTask(first.value().getId().value(), "t3", "زیاد", "");
-        todo.changeStatus(task1.value().getId().value(), TaskStatus.DONE);
+        Result<TodoList> first = listService.createList("First");
+        Result<TodoList> second = listService.createList("Second");
+        Result<Task> task1 = taskService.addTask(first.value().getId().value(), "t1", "کم", "");
+        taskService.addTask(first.value().getId().value(), "t2", "متوسط", "");
+        taskService.addTask(first.value().getId().value(), "t3", "زیاد", "");
+        taskService.changeStatus(task1.value().getId().value(), TaskStatus.DONE);
 
-        List<ListSummary> summaries = todo.getLists().value();
+        List<ListSummary> summaries = listService.getLists().value();
 
         assertEquals(2, summaries.size());
         assertEquals("First", summaries.get(0).name().value());
@@ -95,7 +104,7 @@ class TodoListServiceTest {
 
     @Test
     void viewListsReturnsEmptyResultWhenUserHasNoLists() {
-        Result<List<ListSummary>> result = todo.getLists();
+        Result<List<ListSummary>> result = listService.getLists();
 
         assertTrue(result.isSuccess());
         assertTrue(result.value().isEmpty());
@@ -103,93 +112,95 @@ class TodoListServiceTest {
 
     @Test
     void viewListsDoesNotShowOtherUsersLists() {
-        todo.createList("Alice list");
+        listService.createList("Alice list");
         auth.logout();
         registerAndLogin("bob");
 
-        assertTrue(todo.getLists().value().isEmpty());
-        todo.createList("Bob list");
-        assertEquals(1, todo.getLists().value().size());
-        assertEquals("Bob list", todo.getLists().value().get(0).name().value());
+        assertTrue(listService.getLists().value().isEmpty());
+        listService.createList("Bob list");
+        assertEquals(1, listService.getLists().value().size());
+        assertEquals("Bob list", listService.getLists().value().get(0).name().value());
     }
 
     @Test
     void deleteEmptyListAndAllowNameReuse() {
-        Result<TodoList> created = todo.createList("Temp");
+        Result<TodoList> created = listService.createList("Temp");
 
-        Result<Void> deleted = todo.deleteList(created.value().getId().value());
+        Result<Void> deleted = listService.deleteList(created.value().getId().value());
 
         assertTrue(deleted.isSuccess());
-        assertTrue(todo.getLists().value().isEmpty());
-        assertTrue(todo.createList("Temp").isSuccess());
+        assertTrue(listService.getLists().value().isEmpty());
+        assertTrue(listService.createList("Temp").isSuccess());
     }
 
     @Test
     void deleteListRejectsListWithPendingOrDoneTaskAndKeepsIt() {
-        Result<TodoList> list = todo.createList("Busy");
+        Result<TodoList> list = listService.createList("Busy");
         long listId = list.value().getId().value();
-        Result<Task> task = todo.addTask(listId, "pending task", "کم", "");
+        Result<Task> task = taskService.addTask(listId, "pending task", "کم", "");
 
-        assertEquals(ErrorCode.LIST_NOT_EMPTY, todo.deleteList(listId).error());
-        assertEquals(1, todo.getTasks(listId).value().size());
+        assertEquals(ErrorCode.LIST_NOT_EMPTY, listService.deleteList(listId).error());
+        assertEquals(1, taskService.getTasks(listId).value().size());
 
-        todo.changeStatus(task.value().getId().value(), TaskStatus.DONE);
-        assertEquals(ErrorCode.LIST_NOT_EMPTY, todo.deleteList(listId).error());
-        assertEquals(1, todo.getTasks(listId).value().size());
-        assertEquals(1, todo.getLists().value().size());
+        taskService.changeStatus(task.value().getId().value(), TaskStatus.DONE);
+        assertEquals(ErrorCode.LIST_NOT_EMPTY, listService.deleteList(listId).error());
+        assertEquals(1, taskService.getTasks(listId).value().size());
+        assertEquals(1, listService.getLists().value().size());
 
-        assertTrue(todo.deleteTask(task.value().getId().value(), true).value());
-        assertTrue(todo.deleteList(listId).isSuccess());
+        assertTrue(taskService.deleteTask(task.value().getId().value(), true).value());
+        assertTrue(listService.deleteList(listId).isSuccess());
     }
 
     @Test
     void deleteListRejectsMissingAndForeignIdsWithoutChanges() {
-        Result<TodoList> aliceList = todo.createList("Alice list");
+        Result<TodoList> aliceList = listService.createList("Alice list");
         long foreignId = aliceList.value().getId().value();
 
-        assertEquals(ErrorCode.NOT_FOUND, todo.deleteList(999).error());
+        assertEquals(ErrorCode.NOT_FOUND, listService.deleteList(999).error());
 
         auth.logout();
         registerAndLogin("bob");
-        assertEquals(ErrorCode.NOT_FOUND, todo.deleteList(foreignId).error());
+        assertEquals(ErrorCode.NOT_FOUND, listService.deleteList(foreignId).error());
 
         auth.logout();
         auth.login("alice", "secret123");
-        assertEquals(1, todo.getLists().value().size());
+        assertEquals(1, listService.getLists().value().size());
     }
 
     @Test
     void protectedOperationsRequireLoginAgainAfterLogout() {
-        Result<TodoList> list = todo.createList("Work");
+        Result<TodoList> list = listService.createList("Work");
         long listId = list.value().getId().value();
-        Result<Task> task = todo.addTask(listId, "task", "کم", "");
+        Result<Task> task = taskService.addTask(listId, "task", "کم", "");
         long taskId = task.value().getId().value();
 
         auth.logout();
 
-        assertEquals(ErrorCode.NOT_LOGGED_IN, todo.createList("New").error());
-        assertEquals(ErrorCode.NOT_LOGGED_IN, todo.getLists().error());
-        assertEquals(ErrorCode.NOT_LOGGED_IN, todo.deleteList(listId).error());
-        assertEquals(ErrorCode.NOT_LOGGED_IN, todo.addTask(listId, "x", "کم", "").error());
-        assertEquals(ErrorCode.NOT_LOGGED_IN, todo.getTasks(listId).error());
-        assertEquals(ErrorCode.NOT_LOGGED_IN, todo.editTask(taskId, "x", "کم", "").error());
-        assertEquals(ErrorCode.NOT_LOGGED_IN, todo.changeStatus(taskId, TaskStatus.DONE).error());
-        assertEquals(ErrorCode.NOT_LOGGED_IN, todo.deleteTask(taskId, true).error());
-        assertEquals(ErrorCode.NOT_LOGGED_IN, todo.getOverdueTasks().error());
+        assertEquals(ErrorCode.NOT_LOGGED_IN, listService.createList("New").error());
+        assertEquals(ErrorCode.NOT_LOGGED_IN, listService.getLists().error());
+        assertEquals(ErrorCode.NOT_LOGGED_IN, listService.deleteList(listId).error());
+        assertEquals(ErrorCode.NOT_LOGGED_IN, taskService.addTask(listId, "x", "کم", "").error());
+        assertEquals(ErrorCode.NOT_LOGGED_IN, taskService.getTasks(listId).error());
+        assertEquals(ErrorCode.NOT_LOGGED_IN, taskService.editTask(taskId, "x", "کم", "").error());
+        assertEquals(ErrorCode.NOT_LOGGED_IN, taskService.changeStatus(taskId, TaskStatus.DONE).error());
+        assertEquals(ErrorCode.NOT_LOGGED_IN, taskService.deleteTask(taskId, true).error());
+        assertEquals(ErrorCode.NOT_LOGGED_IN, overdueService.getOverdueTasks().error());
 
         assertTrue(auth.login("alice", "secret123").isSuccess());
-        assertEquals(1, todo.getLists().value().size());
-        assertEquals(TaskStatus.PENDING, todo.getTasks(listId).value().get(0).getStatus());
+        assertEquals(1, listService.getLists().value().size());
+        assertEquals(TaskStatus.PENDING, taskService.getTasks(listId).value().get(0).getStatus());
     }
 
     @Test
     void operationsBeforeAnyLoginAreRejected() {
         Session freshSession = new Session();
-        TodoService freshTodo = new TodoService(freshSession, new MutableClock(TODAY));
+        InMemoryTodoListRepository freshRepository = new InMemoryTodoListRepository();
+        ListService freshListService = new ListService(freshRepository, freshSession);
+        OverdueService freshOverdueService = new OverdueService(freshRepository, freshSession, new MutableClock(TODAY));
 
-        assertEquals(ErrorCode.NOT_LOGGED_IN, freshTodo.getLists().error());
-        assertEquals(ErrorCode.NOT_LOGGED_IN, freshTodo.createList("x").error());
-        assertEquals(ErrorCode.NOT_LOGGED_IN, freshTodo.getOverdueTasks().error());
+        assertEquals(ErrorCode.NOT_LOGGED_IN, freshListService.getLists().error());
+        assertEquals(ErrorCode.NOT_LOGGED_IN, freshListService.createList("x").error());
+        assertEquals(ErrorCode.NOT_LOGGED_IN, freshOverdueService.getOverdueTasks().error());
         assertFalse(freshSession.isLoggedIn());
     }
 

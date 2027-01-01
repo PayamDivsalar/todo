@@ -1,34 +1,39 @@
 package com.payamdivsalar.todo.service;
 
+import com.payamdivsalar.todo.model.User;
 import com.payamdivsalar.todo.model.UserId;
 import java.util.Optional;
 
 public final class Session {
-    private UserId currentUserId;
+    private User currentUser;
 
     public boolean isLoggedIn() {
-        return currentUserId != null;
+        return currentUser != null;
+    }
+
+    public Optional<User> currentUser() {
+        return Optional.ofNullable(currentUser);
     }
 
     public Optional<UserId> currentUserId() {
-        return Optional.ofNullable(currentUserId);
+        return currentUser().map(User::getId);
     }
 
-    public void login(UserId userId) {
-        if (userId == null) {
-            throw new IllegalArgumentException("User ID is required");
+    public void login(User user) {
+        if (user == null) {
+            throw new IllegalArgumentException("User is required");
         }
-        this.currentUserId = userId;
+        this.currentUser = user;
     }
 
     public void logout() {
-        this.currentUserId = null;
+        this.currentUser = null;
     }
 
     public UserId requireUserId() {
-        if (currentUserId == null) {
+        if (currentUser == null) {
             throw new IllegalStateException("Not logged in");
         }
-        return currentUserId;
+        return currentUser.getId();
     }
 }

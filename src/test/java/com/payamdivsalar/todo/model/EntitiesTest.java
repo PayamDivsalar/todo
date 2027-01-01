@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.payamdivsalar.todo.infrastructure.Pbkdf2PasswordHasher;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
