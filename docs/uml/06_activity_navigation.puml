@@ -1,0 +1,63 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontColor #1f2a44
+skinparam ArrowColor #475569
+skinparam classBackgroundColor #FFFFFF
+skinparam classBorderColor #2456a6
+skinparam classHeaderBackgroundColor #E8F0FC
+skinparam classAttributeIconSize 0
+skinparam packageBorderColor #7a8bab
+skinparam objectBackgroundColor #F7FAFF
+skinparam objectBorderColor #2456a6
+skinparam activity {
+ BackgroundColor #F3F7FD
+ BorderColor #2456a6
+ DiamondBackgroundColor #FFF7E6
+ DiamondBorderColor #c2571a
+}
+skinparam noteBackgroundColor #FFFBEA
+skinparam noteBorderColor #d9b65c
+skinparam componentBackgroundColor #F3F7FD
+skinparam componentBorderColor #2456a6
+skinparam sequenceLifeLineBorderColor #7a8bab
+skinparam sequenceParticipantBackgroundColor #E8F0FC
+skinparam sequenceParticipantBorderColor #2456a6
+start
+:Main wires dependencies and calls ConsoleApp.run();
+while (input available and "0" not chosen?) is (yes)
+  if (logged in?) then (no)
+    :Show guest menu;
+    :Read choice;
+    if (choice) then (1)
+      :Register (US1);
+    elseif (2) then
+      :Log in (US2);
+    elseif (0) then
+      :Print goodbye;
+      stop
+    else (other)
+      :Print invalid choice;
+    endif
+  else (yes)
+    :Show user menu;
+    :Read choice;
+    if (choice) then (1-3)
+      :List operations (US4-US6);
+    elseif (4-8) then
+      :Task operations (US7-US11);
+    elseif (9) then
+      :Overdue report (US12);
+    elseif (10) then
+      :Log out (US3);
+    elseif (0) then
+      :Print goodbye;
+      stop
+    else (other)
+      :Print invalid choice;
+    endif
+  endif
+endwhile (no)
+:Print end-of-input or goodbye message;
+stop
+@enduml

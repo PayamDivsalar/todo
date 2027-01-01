@@ -1,0 +1,20 @@
+package com.payamdivsalar.todo.service;
+
+public enum ErrorCode {
+    REQUIRED_FIELD,
+    USERNAME_TAKEN,
+    PASSWORD_TOO_SHORT,
+    INVALID_CREDENTIALS,
+    NOT_LOGGED_IN,
+    INVALID_LIST_NAME,
+    LIST_NAME_TAKEN,
+    NOT_FOUND,
+    LIST_NOT_EMPTY,
+    INVALID_TITLE,
+    INVALID_PRIORITY,
+    INVALID_DUE_DATE,
+    TASK_DONE,
+    SAME_STATUS,
+    INVALID_STATUS,
+    DATA_ACCESS_ERROR
+}

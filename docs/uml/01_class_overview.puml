@@ -1,0 +1,82 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontColor #1f2a44
+skinparam ArrowColor #475569
+skinparam classBackgroundColor #FFFFFF
+skinparam classBorderColor #2456a6
+skinparam classHeaderBackgroundColor #E8F0FC
+skinparam classAttributeIconSize 0
+skinparam packageBorderColor #7a8bab
+skinparam objectBackgroundColor #F7FAFF
+skinparam objectBorderColor #2456a6
+skinparam activity {
+ BackgroundColor #F3F7FD
+ BorderColor #2456a6
+ DiamondBackgroundColor #FFF7E6
+ DiamondBorderColor #c2571a
+}
+skinparam noteBackgroundColor #FFFBEA
+skinparam noteBorderColor #d9b65c
+skinparam componentBackgroundColor #F3F7FD
+skinparam componentBorderColor #2456a6
+skinparam sequenceLifeLineBorderColor #7a8bab
+skinparam sequenceParticipantBackgroundColor #E8F0FC
+skinparam sequenceParticipantBorderColor #2456a6
+left to right direction
+hide members
+skinparam nodesep 12
+package app {
+ class Main
+}
+package ui {
+ class ConsoleApp
+ class AuthMenuHandler
+ class ListMenuHandler
+ class TaskMenuHandler
+ class OverdueMenuHandler
+}
+package service {
+ class AuthService
+ class ListService
+ class TaskService
+ class OverdueService
+ class Session
+}
+package "service.repository" {
+ interface UserRepository
+ interface TodoListRepository
+}
+package infrastructure {
+ class InMemoryUserRepository
+ class InMemoryTodoListRepository
+ class Pbkdf2PasswordHasher
+}
+package model {
+ class User
+ class TodoList
+ class Task
+ interface PasswordHasher
+}
+Main ..> ConsoleApp : creates
+ConsoleApp *-- AuthMenuHandler
+ConsoleApp *-- ListMenuHandler
+ConsoleApp *-- TaskMenuHandler
+ConsoleApp *-- OverdueMenuHandler
+AuthMenuHandler --> AuthService
+ListMenuHandler --> ListService
+TaskMenuHandler --> TaskService
+OverdueMenuHandler --> OverdueService
+AuthService --> UserRepository
+AuthService --> Session
+AuthService --> PasswordHasher
+ListService --> TodoListRepository
+TaskService --> TodoListRepository
+OverdueService --> TodoListRepository
+UserRepository <|.. InMemoryUserRepository
+TodoListRepository <|.. InMemoryTodoListRepository
+PasswordHasher <|.. Pbkdf2PasswordHasher
+UserRepository ..> User
+TodoListRepository ..> TodoList
+TodoList "1" *-- "0..*" Task
+@enduml

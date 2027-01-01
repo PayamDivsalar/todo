@@ -1,0 +1,60 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontColor #1f2a44
+skinparam ArrowColor #475569
+skinparam classBackgroundColor #FFFFFF
+skinparam classBorderColor #2456a6
+skinparam classHeaderBackgroundColor #E8F0FC
+skinparam classAttributeIconSize 0
+skinparam packageBorderColor #7a8bab
+skinparam objectBackgroundColor #F7FAFF
+skinparam objectBorderColor #2456a6
+skinparam activity {
+ BackgroundColor #F3F7FD
+ BorderColor #2456a6
+ DiamondBackgroundColor #FFF7E6
+ DiamondBorderColor #c2571a
+}
+skinparam noteBackgroundColor #FFFBEA
+skinparam noteBorderColor #d9b65c
+skinparam componentBackgroundColor #F3F7FD
+skinparam componentBorderColor #2456a6
+skinparam sequenceLifeLineBorderColor #7a8bab
+skinparam sequenceParticipantBackgroundColor #E8F0FC
+skinparam sequenceParticipantBorderColor #2456a6
+|User|
+start
+:Choose "Register";
+:Enter username and password;
+|CLI|
+:Read both values;
+|AuthService|
+if (either field blank?) then (yes)
+ |CLI|
+ :Show "field required";
+ stop
+endif
+|AuthService|
+:Trim username;
+:userRepository.findByUsername();
+if (username exists?) then (yes)
+ |CLI|
+ :Show "username taken";
+ stop
+endif
+|AuthService|
+if (password < 8 code points?) then (yes)
+ |CLI|
+ :Show "password too short";
+ stop
+endif
+|AuthService|
+:hasher.hash(password);
+:Create User;
+:userRepository.save(user);
+:Increment nextUserId;
+|CLI|
+:Show success (user stays a guest);
+stop
+@enduml
