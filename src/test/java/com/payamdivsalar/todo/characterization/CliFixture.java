@@ -1,10 +1,13 @@
 package com.payamdivsalar.todo.characterization;
 
+import com.payamdivsalar.todo.infrastructure.InMemoryTodoListRepository;
 import com.payamdivsalar.todo.infrastructure.InMemoryUserRepository;
 import com.payamdivsalar.todo.infrastructure.Pbkdf2PasswordHasher;
 import com.payamdivsalar.todo.service.AuthService;
+import com.payamdivsalar.todo.service.ListService;
+import com.payamdivsalar.todo.service.OverdueService;
 import com.payamdivsalar.todo.service.Session;
-import com.payamdivsalar.todo.service.TodoService;
+import com.payamdivsalar.todo.service.TaskService;
 import com.payamdivsalar.todo.ui.ConsoleApp;
 import com.payamdivsalar.todo.ui.InputReader;
 import java.io.ByteArrayInputStream;
@@ -27,8 +30,11 @@ final class CliFixture {
     private final Session session = new Session();
     private final AuthService auth = new AuthService(
             new InMemoryUserRepository(), new Pbkdf2PasswordHasher(1_000), session);
+    private final InMemoryTodoListRepository todoLists = new InMemoryTodoListRepository();
     private final MutableClock clock;
-    private final TodoService todo;
+    private final ListService lists;
+    private final TaskService tasks;
+    private final OverdueService overdue;
 
     CliFixture() {
         this(DEFAULT_TODAY);
@@ -36,7 +42,9 @@ final class CliFixture {
 
     CliFixture(LocalDate today) {
         this.clock = new MutableClock(today);
-        this.todo = new TodoService(session, clock);
+        this.lists = new ListService(todoLists, session);
+        this.tasks = new TaskService(todoLists, session, clock);
+        this.overdue = new OverdueService(todoLists, session, clock);
     }
 
     void setDate(LocalDate date) {
@@ -47,7 +55,7 @@ final class CliFixture {
         ByteArrayInputStream in = new ByteArrayInputStream(script.getBytes(StandardCharsets.UTF_8));
         ByteArrayOutputStream bytes = new ByteArrayOutputStream();
         PrintStream out = new PrintStream(bytes, true, StandardCharsets.UTF_8);
-        new ConsoleApp(auth, todo, new InputReader(in), out).run();
+        new ConsoleApp(auth, lists, tasks, overdue, new InputReader(in), out).run();
         out.flush();
         return bytes.toString(StandardCharsets.UTF_8).replace("\r\n", "\n");
     }
