@@ -4,7 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import com.payamdivsalar.todo.model.Pbkdf2PasswordHasher;
+import com.payamdivsalar.todo.infrastructure.Pbkdf2PasswordHasher;
 import com.payamdivsalar.todo.service.AuthService;
 import com.payamdivsalar.todo.service.Session;
 import com.payamdivsalar.todo.service.TodoService;

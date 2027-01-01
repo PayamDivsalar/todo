@@ -1,4 +1,7 @@
-package com.payamdivsalar.todo.model;
+package com.payamdivsalar.todo.infrastructure;
+
+import com.payamdivsalar.todo.model.PasswordHash;
+import com.payamdivsalar.todo.model.PasswordHasher;
 
 import java.security.GeneralSecurityException;
 import java.security.MessageDigest;

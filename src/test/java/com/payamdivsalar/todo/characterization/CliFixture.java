@@ -1,6 +1,6 @@
 package com.payamdivsalar.todo.characterization;
 
-import com.payamdivsalar.todo.model.Pbkdf2PasswordHasher;
+import com.payamdivsalar.todo.infrastructure.Pbkdf2PasswordHasher;
 import com.payamdivsalar.todo.service.AuthService;
 import com.payamdivsalar.todo.service.Session;
 import com.payamdivsalar.todo.service.TodoService;

@@ -6,7 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.payamdivsalar.todo.model.PasswordHash;
 import com.payamdivsalar.todo.model.PasswordHasher;
-import com.payamdivsalar.todo.model.Pbkdf2PasswordHasher;
+import com.payamdivsalar.todo.infrastructure.Pbkdf2PasswordHasher;
 import com.payamdivsalar.todo.model.User;
 import com.payamdivsalar.todo.model.Username;
 import java.util.ArrayList;

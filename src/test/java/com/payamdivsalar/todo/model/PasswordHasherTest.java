@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.payamdivsalar.todo.infrastructure.Pbkdf2PasswordHasher;
 import org.junit.jupiter.api.Test;
 
 class PasswordHasherTest {

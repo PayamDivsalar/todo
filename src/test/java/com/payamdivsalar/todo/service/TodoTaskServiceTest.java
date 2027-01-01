@@ -6,7 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.payamdivsalar.todo.model.ListSummary;
 import com.payamdivsalar.todo.model.OverdueTask;
-import com.payamdivsalar.todo.model.Pbkdf2PasswordHasher;
+import com.payamdivsalar.todo.infrastructure.Pbkdf2PasswordHasher;
 import com.payamdivsalar.todo.model.Priority;
 import com.payamdivsalar.todo.model.Task;
 import com.payamdivsalar.todo.model.TaskStatus;
