@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="956px" preserveAspectRatio="none" style="width:536px;height:956px;" version="1.1" viewBox="0 0 536 956" width="536px" zoomAndPan="magnify"><defs/><g><ellipse cx="148" cy="43.6982" fill="#000000" rx="10" ry="10" style="stroke: none; stroke-width: 1.0;"/><rect fill="#F3F7FD" height="33.9688" rx="12.5" ry="12.5" style="stroke: #2456A6; stroke-width: 1.5;" width="163" x="66.5" y="73.6982"/><text fill="#1F2A44" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="143" x="76.5" y="94.8369">Read task ID (numeric)</text><rect fill="#F3F7FD" height="33.9688" rx="12.5" ry="12.5" style="stroke: #2456A6; stroke-width: 1.5;" width="256" x="20" y="127.667"/><text fill="#1F2A44" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="236" x="30" y="148.8057">Ask for confirmation (1 = yes, 2 = no)</text><rect fill="#F3F7FD" height="33.9688" rx="12.5" ry="12.5" style="stroke: #2456A6; stroke-width: 1.5;" width="188" x="54" y="230.0381"/><text fill="#1F2A44" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="168" x="64" y="251.1768">Show "invalid confirmation"</text><ellipse cx="148" cy="303.9912" fill="#FFFFFF" rx="11" ry="11" style="stroke: #000000; stroke-width: 1.0;"/><ellipse cx="148" cy="303.9912" fill="#000000" rx="6" ry="6" style="stroke: #7F7F7F; stroke-width: 1.0;"/><polygon fill="#FFF7E6" points="98,181.6357,198,181.6357,210,193.6357,198,205.6357,98,205.6357,86,193.6357,98,181.6357" style="stroke: #C2571A; stroke-width: 1.5;"/><text fill="#1F2A44" font-family="DejaVu Sans" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="14" x="152" y="215.8462">no</text><text fill="#1F2A44" font-family="DejaVu Sans" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="100" x="98" y="197.4438">answer is 1 or 2?</text><rect fill="#F3F7FD" height="33.9688" rx="12.5" ry="12.5" style="stroke: #2456A6; stroke-width: 1.5;" width="159" x="68.5" y="459.3623"/><text fill="#1F2A44" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="139" x="78.5" y="480.501">Show "item not found"</text><ellipse cx="148" cy="532.8467" fill="#FFFFFF" rx="11" ry="11" style="stroke: #000000; stroke-width: 1.0;"/><ellipse cx="148" cy="532.8467" fill="#000000" rx="6" ry="6" style="stroke: #7F7F7F; stroke-width: 1.0;"/><rect fill="#F3F7FD" height="33.9688" rx="12.5" ry="12.5" style="stroke: #2456A6; stroke-width: 1.5;" width="182" x="57" y="634.249"/><text fill="#1F2A44" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="162" x="67" y="655.3877">Show "deletion cancelled"</text><ellipse cx="148" cy="707.7334" fill="#FFFFFF" rx="11" ry="11" style="stroke: #000000; stroke-width: 1.0;"/><ellipse cx="148" cy="707.7334" fill="#000000" rx="6" ry="6" style="stroke: #7F7F7F; stroke-width: 1.0;"/><rect fill="#F3F7FD" height="33.9688" rx="12.5" ry="12.5" style="stroke: #2456A6; stroke-width: 1.5;" width="146" x="75" y="868.6709"/><text fill="#1F2A44" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="126" x="85" y="889.8096">Show "task deleted"</text><ellipse cx="148" cy="933.6396" fill="#FFFFFF" rx="11" ry="11" style="stroke: #000000; stroke-width: 1.0;"/><ellipse cx="148" cy="933.6396" fill="#000000" rx="6" ry="6" style="stroke: #7F7F7F; stroke-width: 1.0;"/><rect fill="#F3F7FD" height="33.9688" rx="12.5" ry="12.5" style="stroke: #2456A6; stroke-width: 1.5;" width="226" x="286" y="356.9912"/><text fill="#1F2A44" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="206" x="296" y="378.1299">repository.findAllByOwner(userId)</text><polygon fill="#FFF7E6" points="366,410.96,432,410.96,444,422.96,432,434.96,366,434.96,354,422.96,366,410.96" style="stroke: #C2571A; stroke-width: 1.5;"/><text fill="#1F2A44" font-family="DejaVu Sans" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="14" x="403" y="445.1704">no</text><text fill="#1F2A44" font-family="DejaVu Sans" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="66" x="366" y="426.7681">task found?</text><polygon fill="#FFF7E6" points="367.5,585.8467,430.5,585.8467,442.5,597.8467,430.5,609.8467,367.5,609.8467,355.5,597.8467,367.5,585.8467" style="stroke: #C2571A; stroke-width: 1.5;"/><text fill="#1F2A44" font-family="DejaVu Sans" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="14" x="403" y="620.0571">no</text><text fill="#1F2A44" font-family="DejaVu Sans" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="63" x="367.5" y="601.6548">confirmed?</text><rect fill="#F3F7FD" height="33.9688" rx="12.5" ry="12.5" style="stroke: #2456A6; stroke-width: 1.5;" width="165" x="316.5" y="760.7334"/><text fill="#1F2A44" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="145" x="326.5" y="781.8721">list.removeTask(taskId)</text><rect fill="#F3F7FD" height="33.9688" rx="12.5" ry="12.5" style="stroke: #2456A6; stroke-width: 1.5;" width="144" x="327" y="814.7021"/><text fill="#1F2A44" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="124" x="337" y="835.8408">repository.save(list)</text><line style="stroke: #475569; stroke-width: 1.5;" x1="148" x2="148" y1="53.6982" y2="73.6982"/><polygon fill="#475569" points="144,63.6982,148,73.6982,152,63.6982,148,67.6982" style="stroke: #475569; stroke-width: 1.0;"/><line style="stroke: #475569; stroke-width: 1.5;" x1="148" x2="148" y1="107.667" y2="127.667"/><polygon fill="#475569" points="144,117.667,148,127.667,152,117.667,148,121.667" style="stroke: #475569; stroke-width: 1.0;"/><line style="stroke: #475569; stroke-width: 1.5;" x1="148" x2="148" y1="264.0068" y2="292.9912"/><polygon fill="#475569" points="144,282.9912,148,292.9912,152,282.9912,148,286.9912" style="stroke: #475569; stroke-width: 1.0;"/><line style="stroke: #475569; stroke-width: 1.5;" x1="148" x2="148" y1="205.6357" y2="230.0381"/><polygon fill="#475569" points="144,220.0381,148,230.0381,152,220.0381,148,224.0381" style="stroke: #475569; stroke-width: 1.0;"/><line style="stroke: #475569; stroke-width: 1.5;" x1="210" x2="399" y1="193.6357" y2="193.6357"/><polygon fill="#475569" points="395,274.0068,399,284.0068,403,274.0068,399,278.0068" style="stroke: #475569; stroke-width: 1.5;"/><line style="stroke: #475569; stroke-width: 1.5;" x1="399" x2="399" y1="193.6357" y2="356.9912"/><polygon fill="#475569" points="395,346.9912,399,356.9912,403,346.9912,399,350.9912" style="stroke: #475569; stroke-width: 1.0;"/><line style="stroke: #475569; stroke-width: 1.5;" x1="148" x2="148" y1="161.6357" y2="181.6357"/><polygon fill="#475569" points="144,171.6357,148,181.6357,152,171.6357,148,175.6357" style="stroke: #475569; stroke-width: 1.0;"/><line style="stroke: #475569; stroke-width: 1.5;" x1="148" x2="148" y1="493.3311" y2="521.8467"/><polygon fill="#475569" points="144,511.8467,148,521.8467,152,511.8467,148,515.8467" style="stroke: #475569; stroke-width: 1.0;"/><line style="stroke: #475569; stroke-width: 1.5;" x1="148" x2="148" y1="668.2178" y2="696.7334"/><polygon fill="#475569" points="144,686.7334,148,696.7334,152,686.7334,148,690.7334" style="stroke: #475569; stroke-width: 1.0;"/><line style="stroke: #475569; stroke-width: 1.5;" x1="148" x2="148" y1="902.6396" y2="922.6396"/><polygon fill="#475569" points="144,912.6396,148,922.6396,152,912.6396,148,916.6396" style="stroke: #475569; stroke-width: 1.0;"/><line style="stroke: #475569; stroke-width: 1.5;" x1="444" x2="488.5" y1="422.96" y2="422.96"/><polygon fill="#475569" points="484.5,491.8467,488.5,501.8467,492.5,491.8467,488.5,495.8467" style="stroke: #475569; stroke-width: 1.5;"/><line style="stroke: #475569; stroke-width: 1.5;" x1="488.5" x2="488.5" y1="422.96" y2="565.8467"/><line style="stroke: #475569; stroke-width: 1.5;" x1="488.5" x2="399" y1="565.8467" y2="565.8467"/><line style="stroke: #475569; stroke-width: 1.5;" x1="399" x2="399" y1="565.8467" y2="585.8467"/><polygon fill="#475569" points="395,575.8467,399,585.8467,403,575.8467,399,579.8467" style="stroke: #475569; stroke-width: 1.0;"/><line style="stroke: #475569; stroke-width: 1.5;" x1="399" x2="399" y1="390.96" y2="410.96"/><polygon fill="#475569" points="395,400.96,399,410.96,403,400.96,399,404.96" style="stroke: #475569; stroke-width: 1.0;"/><line style="stroke: #475569; stroke-width: 1.5;" x1="442.5" x2="500" y1="597.8467" y2="597.8467"/><polygon fill="#475569" points="496,666.7334,500,676.7334,504,666.7334,500,670.7334" style="stroke: #475569; stroke-width: 1.5;"/><line style="stroke: #475569; stroke-width: 1.5;" x1="500" x2="500" y1="597.8467" y2="740.7334"/><line style="stroke: #475569; stroke-width: 1.5;" x1="500" x2="399" y1="740.7334" y2="740.7334"/><line style="stroke: #475569; stroke-width: 1.5;" x1="399" x2="399" y1="740.7334" y2="760.7334"/><polygon fill="#475569" points="395,750.7334,399,760.7334,403,750.7334,399,754.7334" style="stroke: #475569; stroke-width: 1.0;"/><line style="stroke: #475569; stroke-width: 1.5;" x1="399" x2="399" y1="794.7021" y2="814.7021"/><polygon fill="#475569" points="395,804.7021,399,814.7021,403,804.7021,399,808.7021" style="stroke: #475569; stroke-width: 1.0;"/><line style="stroke: #475569; stroke-width: 1.5;" x1="399" x2="399" y1="434.96" y2="447.1611"/><line style="stroke: #475569; stroke-width: 1.5;" x1="399" x2="148" y1="447.1611" y2="447.1611"/><line style="stroke: #475569; stroke-width: 1.5;" x1="148" x2="148" y1="447.1611" y2="459.3623"/><polygon fill="#475569" points="144,449.3623,148,459.3623,152,449.3623,148,453.3623" style="stroke: #475569; stroke-width: 1.0;"/><line style="stroke: #475569; stroke-width: 1.5;" x1="399" x2="399" y1="609.8467" y2="622.0479"/><line style="stroke: #475569; stroke-width: 1.5;" x1="399" x2="148" y1="622.0479" y2="622.0479"/><line style="stroke: #475569; stroke-width: 1.5;" x1="148" x2="148" y1="622.0479" y2="634.249"/><polygon fill="#475569" points="144,624.249,148,634.249,152,624.249,148,628.249" style="stroke: #475569; stroke-width: 1.0;"/><line style="stroke: #475569; stroke-width: 1.5;" x1="399" x2="399" y1="848.6709" y2="853.6709"/><line style="stroke: #475569; stroke-width: 1.5;" x1="399" x2="148" y1="853.6709" y2="853.6709"/><line style="stroke: #475569; stroke-width: 1.5;" x1="148" x2="148" y1="853.6709" y2="868.6709"/><polygon fill="#475569" points="144,858.6709,148,868.6709,152,858.6709,148,862.6709" style="stroke: #475569; stroke-width: 1.0;"/><text fill="#1F2A44" font-family="DejaVu Sans" font-size="18" lengthAdjust="spacingAndGlyphs" textLength="29" x="133" y="29.4531">CLI</text><text fill="#1F2A44" font-family="DejaVu Sans" font-size="18" lengthAdjust="spacingAndGlyphs" textLength="106" x="347" y="29.4531">TaskService</text><line style="stroke: #000000; stroke-width: 2.0;" x1="10" x2="10" y1="12.7451" y2="944.6396"/><line style="stroke: #000000; stroke-width: 2.0;" x1="281" x2="281" y1="12.7451" y2="944.6396"/><line style="stroke: #000000; stroke-width: 2.0;" x1="524" x2="524" y1="12.7451" y2="944.6396"/><!--
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontColor #1f2a44
+skinparam ArrowColor #475569
+skinparam classBackgroundColor #FFFFFF
+skinparam classBorderColor #2456a6
+skinparam classHeaderBackgroundColor #E8F0FC
+skinparam classAttributeIconSize 0
+skinparam packageBorderColor #7a8bab
+skinparam objectBackgroundColor #F7FAFF
+skinparam objectBorderColor #2456a6
+skinparam activity {
+ BackgroundColor #F3F7FD
+ BorderColor #2456a6
+ DiamondBackgroundColor #FFF7E6
+ DiamondBorderColor #c2571a
+}
+skinparam noteBackgroundColor #FFFBEA
+skinparam noteBorderColor #d9b65c
+skinparam componentBackgroundColor #F3F7FD
+skinparam componentBorderColor #2456a6
+skinparam sequenceLifeLineBorderColor #7a8bab
+skinparam sequenceParticipantBackgroundColor #E8F0FC
+skinparam sequenceParticipantBorderColor #2456a6
+|CLI|
+start
+:Read task ID (numeric);
+:Ask for confirmation (1 = yes, 2 = no);
+if (answer is 1 or 2?) then (no)
+ :Show "invalid confirmation";
+ stop
+endif
+|TaskService|
+:repository.findAllByOwner(userId);
+if (task found?) then (no)
+ |CLI|
+ :Show "item not found";
+ stop
+endif
+|TaskService|
+if (confirmed?) then (no)
+ |CLI|
+ :Show "deletion cancelled";
+ stop
+endif
+|TaskService|
+:list.removeTask(taskId);
+:repository.save(list);
+|CLI|
+:Show "task deleted";
+stop
+@enduml
+
+PlantUML version 1.2019.06(Fri May 24 17:10:25 UTC 2019)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Java Version: 21.0.13.1+2-1-24.04.1-Ubuntu
+Operating System: Linux
+OS Version: 6.18.44-fc-v5796
+Default Encoding: UTF-8
+Language: en
+Country: US
+--></g></svg>

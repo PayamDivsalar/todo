@@ -1,0 +1,92 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontColor #1f2a44
+skinparam ArrowColor #475569
+skinparam classBackgroundColor #FFFFFF
+skinparam classBorderColor #2456a6
+skinparam classHeaderBackgroundColor #E8F0FC
+skinparam classAttributeIconSize 0
+skinparam packageBorderColor #7a8bab
+skinparam objectBackgroundColor #F7FAFF
+skinparam objectBorderColor #2456a6
+skinparam activity {
+ BackgroundColor #F3F7FD
+ BorderColor #2456a6
+ DiamondBackgroundColor #FFF7E6
+ DiamondBorderColor #c2571a
+}
+skinparam noteBackgroundColor #FFFBEA
+skinparam noteBorderColor #d9b65c
+skinparam componentBackgroundColor #F3F7FD
+skinparam componentBorderColor #2456a6
+skinparam sequenceLifeLineBorderColor #7a8bab
+skinparam sequenceParticipantBackgroundColor #E8F0FC
+skinparam sequenceParticipantBorderColor #2456a6
+skinparam nodesep 25
+class User <<entity>>
+class TodoList <<entity>>
+class Task <<entity>>
+hide User members
+hide TodoList members
+hide Task members
+class UserId <<value>> {
+ - value : long
+ + {static} of(value : long) : UserId
+ + value() : long
+}
+class Username <<value>> {
+ - value : String
+ + {static} of(raw : String) : Username
+ + value() : String
+}
+class PasswordHash <<value>> {
+ - value : String
+ + {static} of(value : String) : PasswordHash
+ + value() : String
+}
+class ListId <<value>> {
+ - value : long
+ + {static} of(value : long) : ListId
+ + value() : long
+}
+class ListName <<value>> {
+ + {static} MIN_LENGTH : int = 1
+ + {static} MAX_LENGTH : int = 40
+ - value : String
+ + {static} of(raw : String) : ListName
+ + value() : String
+}
+class TaskId <<value>> {
+ - value : long
+ + {static} of(value : long) : TaskId
+ + value() : long
+ + compareTo(other : TaskId) : int
+}
+class TaskTitle <<value>> {
+ + {static} MIN_LENGTH : int = 1
+ + {static} MAX_LENGTH : int = 80
+ - value : String
+ + {static} of(raw : String) : TaskTitle
+ + value() : String
+}
+class DueDate <<value>> {
+ - value : LocalDate
+ + {static} of(date : LocalDate) : DueDate
+ + {static} parseNew(text : String, today : LocalDate) : DueDate
+ + value() : LocalDate
+ + isBefore(date : LocalDate) : boolean
+ + compareTo(other : DueDate) : int
+}
+User *-- "1" UserId
+User *-- "1" Username
+User *-- "1" PasswordHash
+TodoList *-- "1" ListId
+TodoList *-- "1" ListName
+Task *-- "1" TaskId
+Task *-- "1" TaskTitle
+Task *-- "0..1" DueDate
+UserId -[hidden]down- ListId
+Username -[hidden]down- ListName
+PasswordHash -[hidden]down- TaskId
+@enduml

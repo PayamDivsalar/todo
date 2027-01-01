@@ -1,0 +1,102 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontColor #1f2a44
+skinparam ArrowColor #475569
+skinparam classBackgroundColor #FFFFFF
+skinparam classBorderColor #2456a6
+skinparam classHeaderBackgroundColor #E8F0FC
+skinparam classAttributeIconSize 0
+skinparam packageBorderColor #7a8bab
+skinparam objectBackgroundColor #F7FAFF
+skinparam objectBorderColor #2456a6
+skinparam activity {
+ BackgroundColor #F3F7FD
+ BorderColor #2456a6
+ DiamondBackgroundColor #FFF7E6
+ DiamondBorderColor #c2571a
+}
+skinparam noteBackgroundColor #FFFBEA
+skinparam noteBorderColor #d9b65c
+skinparam componentBackgroundColor #F3F7FD
+skinparam componentBorderColor #2456a6
+skinparam sequenceLifeLineBorderColor #7a8bab
+skinparam sequenceParticipantBackgroundColor #E8F0FC
+skinparam sequenceParticipantBorderColor #2456a6
+package app {
+ class Main {
+  + {static} main(args : String[]) : void
+ }
+}
+package ui {
+class ConsoleApp {
+ - auth : AuthService
+ - io : ConsoleIO
+ + ConsoleApp(auth, listService, taskService, overdueService, input, out)
+ + run() : void
+ - printGuestMenu() : void
+ - printUserMenu() : void
+ - handleGuestChoice(choice : String) : boolean
+ - handleUserChoice(choice : String) : boolean
+}
+class AuthMenuHandler {
+ ~ register() : void
+ ~ login() : void
+ ~ logout() : void
+}
+class ListMenuHandler {
+ ~ createList() : void
+ ~ viewLists() : void
+ ~ deleteList() : void
+}
+class TaskMenuHandler {
+ ~ addTask() : void
+ ~ viewTasks() : void
+ ~ editTask() : void
+ ~ changeStatus() : void
+ ~ deleteTask() : void
+}
+class OverdueMenuHandler {
+ ~ viewOverdue() : void
+}
+class ConsoleIO {
+ - out : PrintStream
+ - exitRequested : boolean
+ ~ println(line) : void
+ ~ promptLine(prompt) : Optional<String>
+ ~ readLine() : Optional<String>
+ ~ readId(prompt) : Optional<Long>
+ ~ priorityLabel(input) : String
+ ~ statusChoice(input) : TaskStatus
+ ~ printError(error : ErrorCode) : void
+ ~ isExitRequested() : boolean
+}
+class InputReader {
+ - reader : BufferedReader
+ - eof : boolean
+ + InputReader(input : InputStream)
+ + readLine() : Optional<String>
+}
+class Messages {
+ + {static} forError(error : ErrorCode) : String
+ + {static} welcome(username : String) : String
+}
+}
+Main ..> ConsoleApp : creates
+Main ..> InputReader : creates
+ConsoleApp *-- AuthMenuHandler
+ConsoleApp *-- ListMenuHandler
+ConsoleApp *-- TaskMenuHandler
+ConsoleApp *-- OverdueMenuHandler
+ConsoleApp *-- ConsoleIO
+ConsoleIO --> InputReader
+ConsoleIO ..> Messages
+AuthMenuHandler --> ConsoleIO
+ListMenuHandler --> ConsoleIO
+TaskMenuHandler --> ConsoleIO
+OverdueMenuHandler --> ConsoleIO
+AuthMenuHandler --> "service.AuthService"
+ListMenuHandler --> "service.ListService"
+TaskMenuHandler --> "service.TaskService"
+OverdueMenuHandler --> "service.OverdueService"
+@enduml

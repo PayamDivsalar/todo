@@ -1,0 +1,108 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontColor #1f2a44
+skinparam ArrowColor #475569
+skinparam classBackgroundColor #FFFFFF
+skinparam classBorderColor #2456a6
+skinparam classHeaderBackgroundColor #E8F0FC
+skinparam classAttributeIconSize 0
+skinparam packageBorderColor #7a8bab
+skinparam objectBackgroundColor #F7FAFF
+skinparam objectBorderColor #2456a6
+skinparam activity {
+ BackgroundColor #F3F7FD
+ BorderColor #2456a6
+ DiamondBackgroundColor #FFF7E6
+ DiamondBorderColor #c2571a
+}
+skinparam noteBackgroundColor #FFFBEA
+skinparam noteBorderColor #d9b65c
+skinparam componentBackgroundColor #F3F7FD
+skinparam componentBorderColor #2456a6
+skinparam sequenceLifeLineBorderColor #7a8bab
+skinparam sequenceParticipantBackgroundColor #E8F0FC
+skinparam sequenceParticipantBorderColor #2456a6
+skinparam nodesep 30
+package model {
+class User <<entity>> {
+ - id : UserId
+ - username : Username
+ - passwordHash : PasswordHash
+ + User(id, username, passwordHash)
+ + getId() : UserId
+ + getUsername() : Username
+ + authenticate(rawPassword : String, hasher : PasswordHasher) : boolean
+}
+class TodoList <<entity>> {
+ - id : ListId
+ - ownerId : UserId
+ - name : ListName
+ - tasks : Map<TaskId, Task>
+ + TodoList(id, ownerId, name)
+ + getId() : ListId
+ + getName() : ListName
+ + isOwnedBy(userId : UserId) : boolean
+ + addTask(id, title, priority, dueDate : Optional<DueDate>) : Task
+ + findTask(id : TaskId) : Optional<Task>
+ + removeTask(id : TaskId) : void
+ + getTasks() : List<Task>
+ + countPendingTasks() : int
+ + findOverdueTasks(today : LocalDate) : List<Task>
+ + isEmpty() : boolean
+ + copy() : TodoList
+}
+class Task <<entity>> {
+ - id : TaskId
+ - title : TaskTitle
+ - priority : Priority
+ - dueDate : DueDate [0..1]
+ - status : TaskStatus
+ + Task(id, title, priority, dueDate : Optional<DueDate>)
+ + edit(title, priority, dueDate : Optional<DueDate>) : void
+ + changeStatus(target : TaskStatus) : void
+ + isOverdue(today : LocalDate) : boolean
+ + getId() : TaskId
+ + getTitle() : TaskTitle
+ + getPriority() : Priority
+ + getDueDate() : Optional<DueDate>
+ + getStatus() : TaskStatus
+}
+interface PasswordHasher {
+ + hash(rawPassword : String) : PasswordHash
+ + matches(rawPassword : String, hash : PasswordHash) : boolean
+}
+enum Priority {
+ LOW
+ MEDIUM
+ HIGH
+ + label() : String
+ + {static} parse(text : String) : Priority
+}
+enum TaskStatus {
+ PENDING
+ DONE
+ + label() : String
+}
+class ListSummary <<record>> {
+ listId : ListId
+ name : ListName
+ pendingCount : int
+}
+class OverdueTask <<record>> {
+ taskId : TaskId
+ title : TaskTitle
+ priority : Priority
+ dueDate : DueDate
+ status : TaskStatus
+ listName : ListName
+}
+}
+User "1" -right- "0..*" TodoList : owns (ownerId)
+TodoList "1" *-right- "0..*" Task
+User .down.> PasswordHasher
+Task -down-> "1" Priority
+Task -down-> "1" TaskStatus
+TodoList .down.> ListSummary : summarised as
+Task .down.> OverdueTask : reported as
+@enduml

@@ -1,0 +1,60 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontColor #1f2a44
+skinparam ArrowColor #475569
+skinparam classBackgroundColor #FFFFFF
+skinparam classBorderColor #2456a6
+skinparam classHeaderBackgroundColor #E8F0FC
+skinparam classAttributeIconSize 0
+skinparam packageBorderColor #7a8bab
+skinparam objectBackgroundColor #F7FAFF
+skinparam objectBorderColor #2456a6
+skinparam activity {
+ BackgroundColor #F3F7FD
+ BorderColor #2456a6
+ DiamondBackgroundColor #FFF7E6
+ DiamondBorderColor #c2571a
+}
+skinparam noteBackgroundColor #FFFBEA
+skinparam noteBorderColor #d9b65c
+skinparam componentBackgroundColor #F3F7FD
+skinparam componentBorderColor #2456a6
+skinparam sequenceLifeLineBorderColor #7a8bab
+skinparam sequenceParticipantBackgroundColor #E8F0FC
+skinparam sequenceParticipantBorderColor #2456a6
+|CLI|
+start
+:Read task ID (numeric);
+:Read new title, priority and due date\n(blank = keep, "-" = remove due date);
+if (priority non-blank and not 1-3?) then (yes)
+ :Show "invalid priority";
+ stop
+endif
+|TaskService|
+:repository.findAllByOwner(userId);
+if (task found in own lists?) then (no)
+ |CLI|
+ :Show "item not found";
+ stop
+endif
+|TaskService|
+if (status is DONE?) then (yes)
+ |CLI|
+ :Show "done task cannot be edited";
+ stop
+endif
+|TaskService|
+:Validate every new value on the side;
+if (all new values valid?) then (no)
+ |CLI|
+ :Show the matching error\n(nothing is changed);
+ stop
+endif
+|TaskService|
+:task.edit(title, priority, dueDate);
+:repository.save(list);
+|CLI|
+:Show "task edited";
+stop
+@enduml

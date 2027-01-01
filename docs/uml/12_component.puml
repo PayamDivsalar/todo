@@ -1,0 +1,54 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontColor #1f2a44
+skinparam ArrowColor #475569
+skinparam classBackgroundColor #FFFFFF
+skinparam classBorderColor #2456a6
+skinparam classHeaderBackgroundColor #E8F0FC
+skinparam classAttributeIconSize 0
+skinparam packageBorderColor #7a8bab
+skinparam objectBackgroundColor #F7FAFF
+skinparam objectBorderColor #2456a6
+skinparam activity {
+ BackgroundColor #F3F7FD
+ BorderColor #2456a6
+ DiamondBackgroundColor #FFF7E6
+ DiamondBorderColor #c2571a
+}
+skinparam noteBackgroundColor #FFFBEA
+skinparam noteBorderColor #d9b65c
+skinparam componentBackgroundColor #F3F7FD
+skinparam componentBorderColor #2456a6
+skinparam sequenceLifeLineBorderColor #7a8bab
+skinparam sequenceParticipantBackgroundColor #E8F0FC
+skinparam sequenceParticipantBorderColor #2456a6
+skinparam componentStyle uml2
+skinparam nodesep 70
+skinparam ranksep 60
+component "app\n«composition root»" as app
+component "ui\n(presentation)" as ui
+component "service\n(application)" as svc
+component "model\n(domain)" as model
+component "infrastructure" as infra
+interface "UserRepository" as IU
+interface "TodoListRepository" as IL
+interface "PasswordHasher" as IH
+interface "Use-case API\n(4 services)" as API
+svc -up- API
+ui ..> API : uses
+infra -up- IU
+infra -up- IL
+infra -up- IH
+svc ..> IU : requires
+svc ..> IL : requires
+svc ..> IH : requires
+svc ..> model
+infra ..> model
+ui ..> model
+app ..> ui : creates
+app ..> svc : creates
+app ..> infra : creates
+note bottom of infra : in-memory repositories\nand PBKDF2 hasher
+note right of svc : owns the repository ports\n(package service.repository)
+@enduml

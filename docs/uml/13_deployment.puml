@@ -1,0 +1,44 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontColor #1f2a44
+skinparam ArrowColor #475569
+skinparam classBackgroundColor #FFFFFF
+skinparam classBorderColor #2456a6
+skinparam classHeaderBackgroundColor #E8F0FC
+skinparam classAttributeIconSize 0
+skinparam packageBorderColor #7a8bab
+skinparam objectBackgroundColor #F7FAFF
+skinparam objectBorderColor #2456a6
+skinparam activity {
+ BackgroundColor #F3F7FD
+ BorderColor #2456a6
+ DiamondBackgroundColor #FFF7E6
+ DiamondBorderColor #c2571a
+}
+skinparam noteBackgroundColor #FFFBEA
+skinparam noteBorderColor #d9b65c
+skinparam componentBackgroundColor #F3F7FD
+skinparam componentBorderColor #2456a6
+skinparam sequenceLifeLineBorderColor #7a8bab
+skinparam sequenceParticipantBackgroundColor #E8F0FC
+skinparam sequenceParticipantBorderColor #2456a6
+actor "User" as U
+node "<<device>>\nUser computer" as PC {
+  node "<<execution environment>>\nTerminal / console (UTF-8)" as term
+  node "<<execution environment>>\nJava Runtime Environment 17+" as jre {
+    node "<<artifact>>\ntodo.jar" as jar {
+      [app]
+      [ui]
+      [service]
+      [model]
+      [infrastructure]
+    }
+    database "JVM heap\n(in-memory data,\nlost on exit)" as heap
+  }
+}
+U --> term : keyboard / screen
+term --> jar : standard input / output
+jar --> heap : stores users and lists
+note bottom of PC : Single process. No network, server or database.
+@enduml

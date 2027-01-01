@@ -1,0 +1,69 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontColor #1f2a44
+skinparam ArrowColor #475569
+skinparam classBackgroundColor #FFFFFF
+skinparam classBorderColor #2456a6
+skinparam classHeaderBackgroundColor #E8F0FC
+skinparam classAttributeIconSize 0
+skinparam packageBorderColor #7a8bab
+skinparam objectBackgroundColor #F7FAFF
+skinparam objectBorderColor #2456a6
+skinparam activity {
+ BackgroundColor #F3F7FD
+ BorderColor #2456a6
+ DiamondBackgroundColor #FFF7E6
+ DiamondBorderColor #c2571a
+}
+skinparam noteBackgroundColor #FFFBEA
+skinparam noteBorderColor #d9b65c
+skinparam componentBackgroundColor #F3F7FD
+skinparam componentBorderColor #2456a6
+skinparam sequenceLifeLineBorderColor #7a8bab
+skinparam sequenceParticipantBackgroundColor #E8F0FC
+skinparam sequenceParticipantBorderColor #2456a6
+|CLI|
+start
+:Read list ID;
+if (numeric?) then (no)
+ :Show "invalid ID";
+ stop
+endif
+:Read title;
+:Read priority (1-3);
+if (valid menu number?) then (no)
+ :Show "invalid priority";
+ stop
+endif
+:Read optional due date;
+|TaskService|
+:repository.findById(listId);
+if (list exists and is owned?) then (no)
+ |CLI|
+ :Show "item not found";
+ stop
+endif
+|TaskService|
+if (title 1-80 after trim?) then (no)
+ |CLI|
+ :Show "invalid title";
+ stop
+endif
+|TaskService|
+:Priority.parse();
+if (due date entered?) then (yes)
+ if (real date and not before today?) then (no)
+  |CLI|
+  :Show "invalid due date";
+  stop
+ endif
+endif
+|TaskService|
+:list.addTask() creates a PENDING task;
+:repository.save(list);
+:Increment nextTaskId;
+|CLI|
+:Show new task ID;
+stop
+@enduml
