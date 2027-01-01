@@ -14,5 +14,6 @@ public enum ErrorCode {
     INVALID_PRIORITY,
     INVALID_DUE_DATE,
     TASK_DONE,
-    SAME_STATUS
+    SAME_STATUS,
+    INVALID_STATUS
 }
