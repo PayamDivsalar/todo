@@ -1,0 +1,76 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontColor #1f2a44
+skinparam ArrowColor #475569
+skinparam classBackgroundColor #FFFFFF
+skinparam classBorderColor #2456a6
+skinparam classHeaderBackgroundColor #E8F0FC
+skinparam classAttributeIconSize 0
+skinparam packageBorderColor #7a8bab
+skinparam objectBackgroundColor #F7FAFF
+skinparam objectBorderColor #2456a6
+skinparam activity {
+ BackgroundColor #F3F7FD
+ BorderColor #2456a6
+ DiamondBackgroundColor #FFF7E6
+ DiamondBorderColor #c2571a
+}
+skinparam noteBackgroundColor #FFFBEA
+skinparam noteBorderColor #d9b65c
+skinparam componentBackgroundColor #F3F7FD
+skinparam componentBorderColor #2456a6
+skinparam sequenceLifeLineBorderColor #7a8bab
+skinparam sequenceParticipantBackgroundColor #E8F0FC
+skinparam sequenceParticipantBorderColor #2456a6
+title Runtime snapshot — user "payam" is logged in, today = 2027-01-10
+object "session : Session" as s
+object "u1 : User" as u {
+ id = UserId(1)
+ username = "payam"
+ passwordHash = "pbkdf2-sha256$65536$…"
+}
+object "userRepo : InMemoryUserRepository" as ur
+object "listRepo : InMemoryTodoListRepository" as lr
+object "l1 : TodoList" as l1 {
+ id = ListId(1)
+ ownerId = UserId(1)
+ name = "University"
+}
+object "l2 : TodoList" as l2 {
+ id = ListId(2)
+ ownerId = UserId(1)
+ name = "Home"
+}
+object "t1 : Task" as t1 {
+ id = TaskId(1)
+ title = "Submit design report"
+ priority = HIGH
+ dueDate = 2027-01-05
+ status = PENDING
+}
+object "t2 : Task" as t2 {
+ id = TaskId(2)
+ title = "Draw UML"
+ priority = MEDIUM
+ dueDate = null
+ status = DONE
+}
+object "t3 : Task" as t3 {
+ id = TaskId(3)
+ title = "Prepare for defence"
+ priority = LOW
+ dueDate = 2027-01-20
+ status = PENDING
+}
+s --> u : currentUser
+ur --> u : usersById[1]
+lr --> l1 : listsById[1]
+lr --> l2 : listsById[2]
+l1 *-- t1
+l1 *-- t2
+l1 *-- t3
+note bottom of l2 : empty list → pending count 0\nand it may be deleted
+note bottom of t1 : overdue (due before today, PENDING)
+note right of l1 : pending count = 2
+@enduml

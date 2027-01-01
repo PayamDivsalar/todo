@@ -1,0 +1,81 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontColor #1f2a44
+skinparam ArrowColor #475569
+skinparam classBackgroundColor #FFFFFF
+skinparam classBorderColor #2456a6
+skinparam classHeaderBackgroundColor #E8F0FC
+skinparam classAttributeIconSize 0
+skinparam packageBorderColor #7a8bab
+skinparam objectBackgroundColor #F7FAFF
+skinparam objectBorderColor #2456a6
+skinparam activity {
+ BackgroundColor #F3F7FD
+ BorderColor #2456a6
+ DiamondBackgroundColor #FFF7E6
+ DiamondBorderColor #c2571a
+}
+skinparam noteBackgroundColor #FFFBEA
+skinparam noteBorderColor #d9b65c
+skinparam componentBackgroundColor #F3F7FD
+skinparam componentBorderColor #2456a6
+skinparam sequenceLifeLineBorderColor #7a8bab
+skinparam sequenceParticipantBackgroundColor #E8F0FC
+skinparam sequenceParticipantBorderColor #2456a6
+title Sequence — US7 Add a task (bonus)
+autonumber
+actor User
+participant "TaskMenuHandler" as H
+participant "ConsoleIO" as IO
+participant "TaskService" as S
+participant "Session" as SE
+participant "TodoListRepository\n(InMemory)" as R
+participant "list : TodoList" as L
+participant "DueDate" as D
+User -> H : addTask()  [menu choice 4]
+H -> IO : readId(), promptLine() x3
+IO --> User : prompts
+User --> IO : list ID, title, priority, due date
+IO --> H : values
+break non-numeric ID or invalid priority number
+ H --> User : error message
+end
+H -> S : addTask(listId, title, priorityLabel, dueDate)
+S -> SE : isLoggedIn(), requireUserId()
+SE --> S : userId
+S -> R : findById(ListId)
+alt data access fails
+ R --> S : DataAccessException
+ S --> H : failure(DATA_ACCESS_ERROR)
+ H --> User : data access error
+else list missing or not owned
+ R --> S : Optional.empty() or foreign list
+ S --> H : failure(NOT_FOUND)
+ H --> User : item not found
+else owned list
+ R --> S : copy of the list
+ S -> S : TaskTitle.of(), Priority.parse()
+ opt due date entered
+  S -> D : parseNew(text, today from Clock)
+  D --> S : DueDate
+ end
+ break invalid title, priority or due date
+  S --> H : failure(INVALID_...)
+  H --> User : error message
+ end
+ S -> L : addTask(TaskId, title, priority, dueDate)
+ create participant "task : Task" as T
+ L -> T : <<create>> (status = PENDING)
+ L --> S : task
+ S -> R : save(list)
+ alt save succeeds
+  S -> S : nextTaskId++
+  S --> H : success(task)
+  H --> User : "task added" + ID
+ else DataAccessException
+  S --> H : failure(DATA_ACCESS_ERROR)
+  H --> User : data access error
+ end
+end
+@enduml

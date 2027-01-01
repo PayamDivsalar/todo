@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="444px" preserveAspectRatio="none" style="width:1118px;height:444px;" version="1.1" viewBox="0 0 1118 444" width="1118px" zoomAndPan="magnify"><defs/><g><text fill="#1F2A44" font-family="DejaVu Sans" font-size="18" lengthAdjust="spacingAndGlyphs" textLength="605" x="260.5" y="16.708">Runtime snapshot — user "payam" is logged in, today = 2027-01-10</text><rect fill="#F7FAFF" height="33.9688" style="stroke: #2456A6; stroke-width: 1.5;" width="123" x="709" y="28.9531"/><text fill="#1F2A44" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="109" x="716" y="42.0918">session : Session</text><line style="stroke: #2456A6; stroke-width: 1.5;" x1="710" x2="831" y1="46.9219" y2="46.9219"/><rect fill="#F7FAFF" height="60.8906" style="stroke: #2456A6; stroke-width: 1.5;" width="231" x="819" y="139.9531"/><text fill="#1F2A44" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="57" x="906" y="153.0918">u1 : User</text><line style="stroke: #2456A6; stroke-width: 1.5;" x1="820" x2="1049" y1="157.9219" y2="157.9219"/><text fill="#1F2A44" font-family="DejaVu Sans" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="68" x="825" y="171.2041">id = UserId(1)</text><text fill="#1F2A44" font-family="DejaVu Sans" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="107" x="825" y="182.8447">username = "payam"</text><text fill="#1F2A44" font-family="DejaVu Sans" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="219" x="825" y="194.4854">passwordHash = "pbkdf2-sha256$65536$…"</text><rect fill="#F7FAFF" height="33.9688" style="stroke: #2456A6; stroke-width: 1.5;" width="240" x="867.5" y="28.9531"/><text fill="#1F2A44" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="226" x="874.5" y="42.0918">userRepo : InMemoryUserRepository</text><line style="stroke: #2456A6; stroke-width: 1.5;" x1="868.5" x2="1106.5" y1="46.9219" y2="46.9219"/><rect fill="#F7FAFF" height="33.9688" style="stroke: #2456A6; stroke-width: 1.5;" width="253" x="355" y="28.9531"/><text fill="#1F2A44" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="239" x="362" y="42.0918">listRepo : InMemoryTodoListRepository</text><line style="stroke: #2456A6; stroke-width: 1.5;" x1="356" x2="607" y1="46.9219" y2="46.9219"/><rect fill="#F7FAFF" height="60.8906" style="stroke: #2456A6; stroke-width: 1.5;" width="113" x="262" y="139.9531"/><text fill="#1F2A44" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="75" x="281" y="153.0918">l1 : TodoList</text><line style="stroke: #2456A6; stroke-width: 1.5;" x1="263" x2="374" y1="157.9219" y2="157.9219"/><text fill="#1F2A44" font-family="DejaVu Sans" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="62" x="268" y="171.2041">id = ListId(1)</text><text fill="#1F2A44" font-family="DejaVu Sans" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="99" x="268" y="182.8447">ownerId = UserId(1)</text><text fill="#1F2A44" font-family="DejaVu Sans" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="101" x="268" y="194.4854">name = "University"</text><rect fill="#F7FAFF" height="60.8906" style="stroke: #2456A6; stroke-width: 1.5;" width="111" x="612" y="139.9531"/><text fill="#1F2A44" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="75" x="630" y="153.0918">l2 : TodoList</text><line style="stroke: #2456A6; stroke-width: 1.5;" x1="613" x2="722" y1="157.9219" y2="157.9219"/><text fill="#1F2A44" font-family="DejaVu Sans" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="62" x="618" y="171.2041">id = ListId(2)</text><text fill="#1F2A44" font-family="DejaVu Sans" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="99" x="618" y="182.8447">ownerId = UserId(1)</text><text fill="#1F2A44" font-family="DejaVu Sans" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="82" x="618" y="194.4854">name = "Home"</text><rect fill="#F7FAFF" height="84.1719" style="stroke: #2456A6; stroke-width: 1.5;" width="156" x="59.5" y="261.9531"/><text fill="#1F2A44" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="54" x="110.5" y="275.0918">t1 : Task</text><line style="stroke: #2456A6; stroke-width: 1.5;" x1="60.5" x2="214.5" y1="279.9219" y2="279.9219"/><text fill="#1F2A44" font-family="DejaVu Sans" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="66" x="65.5" y="293.2041">id = TaskId(1)</text><text fill="#1F2A44" font-family="DejaVu Sans" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="144" x="65.5" y="304.8447">title = "Submit design report"</text><text fill="#1F2A44" font-family="DejaVu Sans" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="75" x="65.5" y="316.4854">priority = HIGH</text><text fill="#1F2A44" font-family="DejaVu Sans" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="112" x="65.5" y="328.126">dueDate = 2027-01-05</text><text fill="#1F2A44" font-family="DejaVu Sans" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="93" x="65.5" y="339.7666">status = PENDING</text><rect fill="#F7FAFF" height="84.1719" style="stroke: #2456A6; stroke-width: 1.5;" width="106" x="250.5" y="261.9531"/><text fill="#1F2A44" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="54" x="276.5" y="275.0918">t2 : Task</text><line style="stroke: #2456A6; stroke-width: 1.5;" x1="251.5" x2="355.5" y1="279.9219" y2="279.9219"/><text fill="#1F2A44" font-family="DejaVu Sans" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="66" x="256.5" y="293.2041">id = TaskId(2)</text><text fill="#1F2A44" font-family="DejaVu Sans" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="94" x="256.5" y="304.8447">title = "Draw UML"</text><text fill="#1F2A44" font-family="DejaVu Sans" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="92" x="256.5" y="316.4854">priority = MEDIUM</text><text fill="#1F2A44" font-family="DejaVu Sans" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="72" x="256.5" y="328.126">dueDate = null</text><text fill="#1F2A44" font-family="DejaVu Sans" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="75" x="256.5" y="339.7666">status = DONE</text><rect fill="#F7FAFF" height="84.1719" style="stroke: #2456A6; stroke-width: 1.5;" width="152" x="391.5" y="261.9531"/><text fill="#1F2A44" font-family="DejaVu Sans" font-size="12" lengthAdjust="spacingAndGlyphs" textLength="54" x="440.5" y="275.0918">t3 : Task</text><line style="stroke: #2456A6; stroke-width: 1.5;" x1="392.5" x2="542.5" y1="279.9219" y2="279.9219"/><text fill="#1F2A44" font-family="DejaVu Sans" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="66" x="397.5" y="293.2041">id = TaskId(3)</text><text fill="#1F2A44" font-family="DejaVu Sans" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="140" x="397.5" y="304.8447">title = "Prepare for defence"</text><text fill="#1F2A44" font-family="DejaVu Sans" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="71" x="397.5" y="316.4854">priority = LOW</text><text fill="#1F2A44" font-family="DejaVu Sans" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="112" x="397.5" y="328.126">dueDate = 2027-01-20</text><text fill="#1F2A44" font-family="DejaVu Sans" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="93" x="397.5" y="339.7666">status = PENDING</text><path d="M578.5,283.9531 L578.5,324.2188 A0,0 0 0 0 578.5,324.2188 L784.5,324.2188 A0,0 0 0 0 784.5,324.2188 L784.5,293.9531 L774.5,283.9531 L683.45,283.9531 L670.64,200.9631 L675.45,283.9531 L578.5,283.9531 A0,0 0 0 0 578.5,283.9531 " fill="#FFFBEA" style="stroke: #D9B65C; stroke-width: 1.0;"/><path d="M774.5,283.9531 L774.5,293.9531 L784.5,293.9531 L774.5,283.9531 " fill="#FFFBEA" style="stroke: #D9B65C; stroke-width: 1.0;"/><text fill="#1F2A44" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="185" x="584.5" y="301.02">empty list → pending count 0</text><text fill="#1F2A44" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="140" x="584.5" y="316.1528">and it may be deleted</text><path d="M6,406.9531 L6,432.0859 A0,0 0 0 0 6,432.0859 L269,432.0859 A0,0 0 0 0 269,432.0859 L269,416.9531 L259,406.9531 L141.5,406.9531 L137.5,346.2531 L133.5,406.9531 L6,406.9531 A0,0 0 0 0 6,406.9531 " fill="#FFFBEA" style="stroke: #D9B65C; stroke-width: 1.0;"/><path d="M259,406.9531 L259,416.9531 L269,416.9531 L259,406.9531 " fill="#FFFBEA" style="stroke: #D9B65C; stroke-width: 1.0;"/><text fill="#1F2A44" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="242" x="12" y="424.02">overdue (due before today, PENDING)</text><path d="M410,157.9531 L410,166.4531 L375.1,170.4531 L410,174.4531 L410,183.0859 A0,0 0 0 0 410,183.0859 L549,183.0859 A0,0 0 0 0 549,183.0859 L549,167.9531 L539,157.9531 L410,157.9531 A0,0 0 0 0 410,157.9531 " fill="#FFFBEA" style="stroke: #D9B65C; stroke-width: 1.0;"/><path d="M539,157.9531 L539,167.9531 L549,167.9531 L539,157.9531 " fill="#FFFBEA" style="stroke: #D9B65C; stroke-width: 1.0;"/><text fill="#1F2A44" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="118" x="416" y="175.02">pending count = 2</text><!--link s to u--><path d="M791.94,62.9631 C816.87,81.5831 858.67,112.8131 890.58,136.6431 " fill="none" id="s-u" style="stroke: #475569; stroke-width: 1.0;"/><polygon fill="#475569" points="894.81,139.8131,889.9757,131.2324,890.798,136.8291,885.2013,137.6515,894.81,139.8131" style="stroke: #475569; stroke-width: 1.0;"/><text fill="#1F2A44" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="76" x="853.5" y="106.02">currentUser</text><!--link ur to u--><path d="M980.57,62.9631 C972.68,81.2031 959.56,111.5431 949.33,135.1731 " fill="none" id="ur-u" style="stroke: #475569; stroke-width: 1.0;"/><polygon fill="#475569" points="947.33,139.8131,954.5694,133.1354,949.3116,135.2226,947.2245,129.9648,947.33,139.8131" style="stroke: #475569; stroke-width: 1.0;"/><text fill="#1F2A44" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="80" x="968.5" y="106.02">usersById[1]</text><!--link lr to l1--><path d="M460.19,62.9631 C435.41,81.5831 393.87,112.8131 362.15,136.6431 " fill="none" id="lr-l1" style="stroke: #475569; stroke-width: 1.0;"/><polygon fill="#475569" points="357.94,139.8131,367.54,137.6131,361.94,136.8131,362.74,131.2131,357.94,139.8131" style="stroke: #475569; stroke-width: 1.0;"/><text fill="#1F2A44" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="70" x="420.5" y="106.02">listsById[1]</text><!--link lr to l2--><path d="M505.82,62.9631 C534.2,81.6631 581.88,113.0631 618.13,136.9331 " fill="none" id="lr-l2" style="stroke: #475569; stroke-width: 1.0;"/><polygon fill="#475569" points="622.49,139.8131,617.1744,131.5219,618.3145,137.0627,612.7737,138.2028,622.49,139.8131" style="stroke: #475569; stroke-width: 1.0;"/><text fill="#1F2A44" font-family="DejaVu Sans" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="70" x="575.5" y="106.02">listsById[2]</text><!--link l1 to t1--><path d="M267.06,208.8231 C244.3,225.3631 217.45,244.8731 194.11,261.8231 " fill="none" id="l1-t1" style="stroke: #475569; stroke-width: 1.0;"/><polygon fill="#475569" points="277.88,200.9631,270.6748,201.2555,268.1735,208.0188,275.3786,207.7265,277.88,200.9631" style="stroke: #475569; stroke-width: 1.0;"/><!--link l1 to t2--><path d="M313.62,214.2731 C311.88,229.4631 309.94,246.5131 308.22,261.5731 " fill="none" id="l1-t2" style="stroke: #475569; stroke-width: 1.0;"/><polygon fill="#475569" points="315.13,200.9631,310.4765,206.4717,313.7715,212.886,318.4251,207.3774,315.13,200.9631" style="stroke: #475569; stroke-width: 1.0;"/><!--link l1 to t3--><path d="M361.87,209.7231 C380.39,226.0731 402.04,245.1831 420.9,261.8231 " fill="none" id="l1-t3" style="stroke: #475569; stroke-width: 1.0;"/><polygon fill="#475569" points="351.94,200.9631,353.7854,207.9341,360.93,208.9117,359.0845,201.9408,351.94,200.9631" style="stroke: #475569; stroke-width: 1.0;"/><!--
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontColor #1f2a44
+skinparam ArrowColor #475569
+skinparam classBackgroundColor #FFFFFF
+skinparam classBorderColor #2456a6
+skinparam classHeaderBackgroundColor #E8F0FC
+skinparam classAttributeIconSize 0
+skinparam packageBorderColor #7a8bab
+skinparam objectBackgroundColor #F7FAFF
+skinparam objectBorderColor #2456a6
+skinparam activity {
+ BackgroundColor #F3F7FD
+ BorderColor #2456a6
+ DiamondBackgroundColor #FFF7E6
+ DiamondBorderColor #c2571a
+}
+skinparam noteBackgroundColor #FFFBEA
+skinparam noteBorderColor #d9b65c
+skinparam componentBackgroundColor #F3F7FD
+skinparam componentBorderColor #2456a6
+skinparam sequenceLifeLineBorderColor #7a8bab
+skinparam sequenceParticipantBackgroundColor #E8F0FC
+skinparam sequenceParticipantBorderColor #2456a6
+title Runtime snapshot — user "payam" is logged in, today = 2027-01-10
+object "session : Session" as s
+object "u1 : User" as u {
+ id = UserId(1)
+ username = "payam"
+ passwordHash = "pbkdf2-sha256$65536$…"
+}
+object "userRepo : InMemoryUserRepository" as ur
+object "listRepo : InMemoryTodoListRepository" as lr
+object "l1 : TodoList" as l1 {
+ id = ListId(1)
+ ownerId = UserId(1)
+ name = "University"
+}
+object "l2 : TodoList" as l2 {
+ id = ListId(2)
+ ownerId = UserId(1)
+ name = "Home"
+}
+object "t1 : Task" as t1 {
+ id = TaskId(1)
+ title = "Submit design report"
+ priority = HIGH
+ dueDate = 2027-01-05
+ status = PENDING
+}
+object "t2 : Task" as t2 {
+ id = TaskId(2)
+ title = "Draw UML"
+ priority = MEDIUM
+ dueDate = null
+ status = DONE
+}
+object "t3 : Task" as t3 {
+ id = TaskId(3)
+ title = "Prepare for defence"
+ priority = LOW
+ dueDate = 2027-01-20
+ status = PENDING
+}
+s - -> u : currentUser
+ur - -> u : usersById[1]
+lr - -> l1 : listsById[1]
+lr - -> l2 : listsById[2]
+l1 *- - t1
+l1 *- - t2
+l1 *- - t3
+note bottom of l2 : empty list → pending count 0\nand it may be deleted
+note bottom of t1 : overdue (due before today, PENDING)
+note right of l1 : pending count = 2
+@enduml
+
+PlantUML version 1.2019.06(Fri May 24 17:10:25 UTC 2019)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Java Version: 21.0.13.1+2-1-24.04.1-Ubuntu
+Operating System: Linux
+OS Version: 6.18.44-fc-v5796
+Default Encoding: UTF-8
+Language: en
+Country: US
+--></g></svg>

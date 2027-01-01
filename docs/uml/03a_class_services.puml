@@ -1,0 +1,107 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontColor #1f2a44
+skinparam ArrowColor #475569
+skinparam classBackgroundColor #FFFFFF
+skinparam classBorderColor #2456a6
+skinparam classHeaderBackgroundColor #E8F0FC
+skinparam classAttributeIconSize 0
+skinparam packageBorderColor #7a8bab
+skinparam objectBackgroundColor #F7FAFF
+skinparam objectBorderColor #2456a6
+skinparam activity {
+ BackgroundColor #F3F7FD
+ BorderColor #2456a6
+ DiamondBackgroundColor #FFF7E6
+ DiamondBorderColor #c2571a
+}
+skinparam noteBackgroundColor #FFFBEA
+skinparam noteBorderColor #d9b65c
+skinparam componentBackgroundColor #F3F7FD
+skinparam componentBorderColor #2456a6
+skinparam sequenceLifeLineBorderColor #7a8bab
+skinparam sequenceParticipantBackgroundColor #E8F0FC
+skinparam sequenceParticipantBorderColor #2456a6
+skinparam nodesep 30
+package service {
+class AuthService {
+ - userRepository : UserRepository
+ - hasher : PasswordHasher
+ - session : Session
+ - nextUserId : long
+ + register(rawUsername, rawPassword) : Result<User>
+ + login(rawUsername, rawPassword) : Result<User>
+ + logout() : void
+ + currentUser() : Optional<User>
+}
+class ListService {
+ - repository : TodoListRepository
+ - session : Session
+ - nextListId : long
+ + createList(rawName) : Result<TodoList>
+ + getLists() : Result<List<ListSummary>>
+ + deleteList(listId : long) : Result<Void>
+}
+class TaskService {
+ - repository : TodoListRepository
+ - session : Session
+ - clock : Clock
+ - nextTaskId : long
+ + addTask(listId, rawTitle, rawPriority, rawDueDate) : Result<Task>
+ + getTasks(listId : long) : Result<List<Task>>
+ + editTask(taskId, rawTitle, rawPriority, rawDueDate) : Result<Task>
+ + changeStatus(taskId : long, target : TaskStatus) : Result<Task>
+ + deleteTask(taskId : long, confirmed : boolean) : Result<Boolean>
+}
+class OverdueService {
+ - repository : TodoListRepository
+ - session : Session
+ - clock : Clock
+ + getOverdueTasks() : Result<List<OverdueTask>>
+}
+class Session {
+ - currentUser : User
+ + isLoggedIn() : boolean
+ + currentUser() : Optional<User>
+ + currentUserId() : Optional<UserId>
+ + login(user : User) : void
+ + logout() : void
+ + requireUserId() : UserId
+}
+class "Result<T>" as Result {
+ - success : boolean
+ - value : T
+ - error : ErrorCode
+ + {static} success(value : T) : Result<T>
+ + {static} failure(error : ErrorCode) : Result<T>
+ + isSuccess() : boolean
+ + value() : T
+ + error() : ErrorCode
+}
+enum ErrorCode {
+ REQUIRED_FIELD
+ USERNAME_TAKEN
+ PASSWORD_TOO_SHORT
+ INVALID_CREDENTIALS
+ NOT_LOGGED_IN
+ INVALID_LIST_NAME
+ LIST_NAME_TAKEN
+ NOT_FOUND
+ LIST_NOT_EMPTY
+ INVALID_TITLE
+ INVALID_PRIORITY
+ INVALID_DUE_DATE
+ TASK_DONE
+ SAME_STATUS
+ INVALID_STATUS
+ DATA_ACCESS_ERROR
+}
+}
+AuthService -down-> Session
+ListService -down-> Session
+TaskService -down-> Session
+OverdueService -down-> Session
+TaskService .down.> Result : returns
+Result -right-> ErrorCode
+@enduml
