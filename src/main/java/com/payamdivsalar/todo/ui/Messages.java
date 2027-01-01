@@ -91,4 +91,25 @@ public final class Messages {
     public static String welcome(String username) {
         return "خوش آمدید، " + username + "!";
     }
+
+    public static String forError(com.payamdivsalar.todo.service.ErrorCode error) {
+        return switch (error) {
+            case REQUIRED_FIELD -> Messages.REQUIRED_FIELD;
+            case USERNAME_TAKEN -> Messages.USERNAME_TAKEN;
+            case PASSWORD_TOO_SHORT -> Messages.PASSWORD_TOO_SHORT;
+            case INVALID_CREDENTIALS -> Messages.LOGIN_FAILED;
+            case NOT_LOGGED_IN -> Messages.LOGIN_REQUIRED;
+            case INVALID_LIST_NAME -> Messages.INVALID_LIST_NAME;
+            case LIST_NAME_TAKEN -> Messages.LIST_NAME_TAKEN;
+            case NOT_FOUND -> Messages.NOT_FOUND;
+            case LIST_NOT_EMPTY -> Messages.LIST_NOT_EMPTY;
+            case INVALID_TITLE -> Messages.INVALID_TITLE;
+            case INVALID_PRIORITY -> Messages.INVALID_PRIORITY;
+            case INVALID_DUE_DATE -> Messages.INVALID_DUE_DATE;
+            case TASK_DONE -> Messages.TASK_DONE;
+            case SAME_STATUS -> Messages.SAME_STATUS;
+            case INVALID_STATUS -> Messages.INVALID_STATUS;
+            case DATA_ACCESS_ERROR -> Messages.DATA_ACCESS_ERROR;
+        };
+    }
 }
