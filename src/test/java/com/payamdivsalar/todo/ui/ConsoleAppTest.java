@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.payamdivsalar.todo.infrastructure.InMemoryUserRepository;
 import com.payamdivsalar.todo.infrastructure.Pbkdf2PasswordHasher;
 import com.payamdivsalar.todo.service.AuthService;
 import com.payamdivsalar.todo.service.Session;
@@ -306,7 +307,8 @@ class ConsoleAppTest {
 
     private static final class Fixture {
         private final Session session = new Session();
-        private final AuthService auth = new AuthService(new Pbkdf2PasswordHasher(1_000), session);
+        private final AuthService auth = new AuthService(
+                new InMemoryUserRepository(), new Pbkdf2PasswordHasher(1_000), session);
         private final MutableClock clock;
         private final TodoService todo;
 

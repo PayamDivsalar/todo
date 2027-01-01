@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.payamdivsalar.todo.model.ListSummary;
+import com.payamdivsalar.todo.infrastructure.InMemoryUserRepository;
 import com.payamdivsalar.todo.infrastructure.Pbkdf2PasswordHasher;
 import com.payamdivsalar.todo.model.Task;
 import com.payamdivsalar.todo.model.TaskStatus;
@@ -29,7 +30,7 @@ class TodoListServiceTest {
     @BeforeEach
     void setUp() {
         session = new Session();
-        auth = new AuthService(new Pbkdf2PasswordHasher(1_000), session);
+        auth = new AuthService(new InMemoryUserRepository(), new Pbkdf2PasswordHasher(1_000), session);
         todo = new TodoService(session, new MutableClock(TODAY));
         registerAndLogin("alice");
     }

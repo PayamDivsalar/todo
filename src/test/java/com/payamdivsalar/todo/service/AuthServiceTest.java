@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.payamdivsalar.todo.model.PasswordHash;
 import com.payamdivsalar.todo.model.PasswordHasher;
+import com.payamdivsalar.todo.infrastructure.InMemoryUserRepository;
 import com.payamdivsalar.todo.infrastructure.Pbkdf2PasswordHasher;
 import com.payamdivsalar.todo.model.User;
 import com.payamdivsalar.todo.model.Username;
@@ -23,7 +24,7 @@ class AuthServiceTest {
     void setUp() {
         session = new Session();
         hasher = new Pbkdf2PasswordHasher(1_000);
-        auth = new AuthService(hasher, session);
+        auth = new AuthService(new InMemoryUserRepository(), hasher, session);
     }
 
     @Test
@@ -78,7 +79,7 @@ class AuthServiceTest {
     @Test
     void registrationStoresOnlyAHasherProducedHash() {
         RecordingHasher recording = new RecordingHasher();
-        AuthService recordedAuth = new AuthService(recording, session);
+        AuthService recordedAuth = new AuthService(new InMemoryUserRepository(), recording, session);
 
         assertTrue(recordedAuth.register("payam", "secret123").isSuccess());
         assertEquals(List.of("secret123"), recording.hashedPasswords);

@@ -1,5 +1,6 @@
 package com.payamdivsalar.todo.characterization;
 
+import com.payamdivsalar.todo.infrastructure.InMemoryUserRepository;
 import com.payamdivsalar.todo.infrastructure.Pbkdf2PasswordHasher;
 import com.payamdivsalar.todo.service.AuthService;
 import com.payamdivsalar.todo.service.Session;
@@ -24,7 +25,8 @@ final class CliFixture {
     static final LocalDate DEFAULT_TODAY = LocalDate.of(2027, 1, 10);
 
     private final Session session = new Session();
-    private final AuthService auth = new AuthService(new Pbkdf2PasswordHasher(1_000), session);
+    private final AuthService auth = new AuthService(
+            new InMemoryUserRepository(), new Pbkdf2PasswordHasher(1_000), session);
     private final MutableClock clock;
     private final TodoService todo;
 

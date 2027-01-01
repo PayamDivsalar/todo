@@ -84,6 +84,7 @@ public final class Messages {
     public static final String OVERDUE_LINE_FORMAT =
             "شناسه: %d | عنوان: %s | اولویت: %s | مهلت: %s | وضعیت: %s | فهرست: %s";
 
+    public static final String DATA_ACCESS_ERROR = "خطا در دسترسی به داده‌ها. لطفاً دوباره تلاش کنید.";
     public static final String END_OF_INPUT = "پایان ورودی؛ برنامه بسته شد.";
     public static final String GOODBYE = "خدانگهدار.";
 

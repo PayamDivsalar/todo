@@ -15,5 +15,6 @@ public enum ErrorCode {
     INVALID_DUE_DATE,
     TASK_DONE,
     SAME_STATUS,
-    INVALID_STATUS
+    INVALID_STATUS,
+    DATA_ACCESS_ERROR
 }

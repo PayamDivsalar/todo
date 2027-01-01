@@ -5,22 +5,23 @@ import com.payamdivsalar.todo.model.PasswordHasher;
 import com.payamdivsalar.todo.model.User;
 import com.payamdivsalar.todo.model.UserId;
 import com.payamdivsalar.todo.model.Username;
-import java.util.LinkedHashMap;
-import java.util.Map;
+import com.payamdivsalar.todo.service.repository.DataAccessException;
+import com.payamdivsalar.todo.service.repository.UserRepository;
 import java.util.Optional;
 
 public final class AuthService {
     private static final int MIN_PASSWORD_LENGTH = 8;
 
-    private final Map<UserId, User> users = new LinkedHashMap<>();
+    private final UserRepository userRepository;
     private final PasswordHasher hasher;
     private final Session session;
     private long nextUserId = 1;
 
-    public AuthService(PasswordHasher hasher, Session session) {
-        if (hasher == null || session == null) {
-            throw new IllegalArgumentException("Hasher and session are required");
+    public AuthService(UserRepository userRepository, PasswordHasher hasher, Session session) {
+        if (userRepository == null || hasher == null || session == null) {
+            throw new IllegalArgumentException("User repository, hasher and session are required");
         }
+        this.userRepository = userRepository;
         this.hasher = hasher;
         this.session = session;
     }
@@ -36,15 +37,26 @@ public final class AuthService {
         } catch (IllegalArgumentException ex) {
             return Result.failure(ErrorCode.REQUIRED_FIELD);
         }
-        if (findByUsername(username).isPresent()) {
+        Optional<User> existing;
+        try {
+            existing = userRepository.findByUsername(username);
+        } catch (DataAccessException ex) {
+            return Result.failure(ErrorCode.DATA_ACCESS_ERROR);
+        }
+        if (existing.isPresent()) {
             return Result.failure(ErrorCode.USERNAME_TAKEN);
         }
         if (rawPassword.codePointCount(0, rawPassword.length()) < MIN_PASSWORD_LENGTH) {
             return Result.failure(ErrorCode.PASSWORD_TOO_SHORT);
         }
         PasswordHash hash = hasher.hash(rawPassword);
-        User user = new User(UserId.of(nextUserId++), username, hash);
-        users.put(user.getId(), user);
+        User user = new User(UserId.of(nextUserId), username, hash);
+        try {
+            userRepository.save(user);
+        } catch (DataAccessException ex) {
+            return Result.failure(ErrorCode.DATA_ACCESS_ERROR);
+        }
+        nextUserId++;
         return Result.success(user);
     }
 
@@ -58,11 +70,16 @@ public final class AuthService {
         } catch (IllegalArgumentException ex) {
             return Result.failure(ErrorCode.INVALID_CREDENTIALS);
         }
-        Optional<User> found = findByUsername(username);
+        Optional<User> found;
+        try {
+            found = userRepository.findByUsername(username);
+        } catch (DataAccessException ex) {
+            return Result.failure(ErrorCode.DATA_ACCESS_ERROR);
+        }
         if (found.isEmpty() || !found.get().authenticate(rawPassword, hasher)) {
             return Result.failure(ErrorCode.INVALID_CREDENTIALS);
         }
-        session.login(found.get().getId());
+        session.login(found.get());
         return Result.success(found.get());
     }
 
@@ -71,16 +88,6 @@ public final class AuthService {
     }
 
     public Optional<User> currentUser() {
-        return session.currentUserId()
-                .map(users::get);
-    }
-
-    private Optional<User> findByUsername(Username username) {
-        for (User user : users.values()) {
-            if (user.getUsername().equals(username)) {
-                return Optional.of(user);
-            }
-        }
-        return Optional.empty();
+        return session.currentUser();
     }
 }

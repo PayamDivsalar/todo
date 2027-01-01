@@ -426,6 +426,7 @@ public final class ConsoleApp {
             case TASK_DONE -> out.println(Messages.TASK_DONE);
             case SAME_STATUS -> out.println(Messages.SAME_STATUS);
             case INVALID_STATUS -> out.println(Messages.INVALID_STATUS);
+            case DATA_ACCESS_ERROR -> out.println(Messages.DATA_ACCESS_ERROR);
         }
     }
 }
