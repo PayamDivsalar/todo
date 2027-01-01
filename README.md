@@ -160,3 +160,10 @@ are handled without crashing. End of input closes the application cleanly.
 - `docs/behavior-checklist.md` — numbered scenarios with exact expected output for
   every user story.
 - `docs/design/Domain_Design_ToDoList.pdf` — Phase 1 domain design.
+
+## UML diagrams
+
+PlantUML sources and rendered SVG diagrams are in [`docs/uml/`](docs/uml/), with a
+combined PDF at [`docs/uml/UML_Diagrams.pdf`](docs/uml/UML_Diagrams.pdf). They cover
+class, object, activity, component, deployment and sequence views of the layered
+application.
